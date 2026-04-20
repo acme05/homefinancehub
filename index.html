@@ -1,0 +1,1624 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HomeFinanceHub – Smarter Financial Guidance for Homeowners</title>
+<meta name="description" content="HomeFinanceHub helps homeowners navigate mortgages, home equity, insurance, taxes, and every financial decision that comes with owning a home.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0f2744;
+    --teal: #1a8a7a;
+    --teal-light: #7dd3c8;
+    --gold: #c8922a;
+    --gold-light: #f0c060;
+    --bg: #f7f8fa;
+    --white: #ffffff;
+    --text: #1a2332;
+    --muted: #6b7280;
+    --border: #e5e7eb;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'DM Sans', sans-serif; color: var(--text); background: var(--bg); }
+  h1,h2,h3,h4 { font-family: 'Playfair Display', serif; }
+  a { text-decoration: none; color: inherit; }
+  [data-action] { cursor: pointer; }
+  img { max-width: 100%; }
+
+  /* TOP BAR */
+  .top-bar {
+    background: var(--navy);
+    color: rgba(255,255,255,0.7);
+    text-align: center;
+    padding: 8px 20px;
+    font-size: 0.78rem;
+    letter-spacing: 0.04em;
+  }
+  .top-bar a { color: var(--teal-light); font-weight: 600; }
+
+  /* NAV */
+  nav {
+    background: var(--white);
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    padding: 0 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 64px;
+  }
+  .nav-logo { font-family: 'Playfair Display', serif; font-size: 1.4rem; color: var(--navy); cursor: pointer; }
+  .nav-logo span { color: var(--teal); }
+  .nav-links { display: flex; align-items: center; gap: 28px; list-style: none; }
+  .nav-links a { font-size: 0.9rem; font-weight: 500; color: var(--muted); transition: color .2s; cursor: pointer; }
+  .nav-links a:hover { color: var(--teal); }
+  .nav-cta {
+    background: var(--teal);
+    color: var(--white) !important;
+    padding: 8px 20px;
+    border-radius: 6px;
+    font-weight: 600 !important;
+    transition: background .2s !important;
+  }
+  .nav-cta:hover { background: #156b5d !important; }
+
+  /* PAGE SECTIONS */
+  .page { display: none; }
+  .page.active { display: block; }
+
+  /* HERO */
+  .hero {
+    background: linear-gradient(135deg, var(--navy) 0%, #1a3a5c 100%);
+    color: white;
+    padding: 90px 40px;
+    text-align: center;
+  }
+  .hero-badge {
+    display: inline-block;
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.2);
+    color: var(--teal-light);
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 6px 16px;
+    border-radius: 20px;
+    margin-bottom: 24px;
+  }
+  .hero h1 { font-size: clamp(2rem, 4vw, 3.4rem); line-height: 1.15; max-width: 760px; margin: 0 auto 20px; }
+  .hero h1 em { color: var(--teal-light); font-style: normal; }
+  .hero p { font-size: 1.15rem; color: rgba(255,255,255,0.75); max-width: 580px; margin: 0 auto 36px; line-height: 1.7; }
+  .hero-actions { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--teal);
+    color: white;
+    padding: 14px 32px;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 1rem;
+    cursor: pointer;
+    border: none;
+    transition: background .2s, transform .1s;
+  }
+  .btn-primary:hover { background: #156b5d; transform: translateY(-1px); }
+  .btn-outline {
+    background: transparent;
+    color: white;
+    padding: 14px 32px;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 1rem;
+    border: 2px solid rgba(255,255,255,0.35);
+    cursor: pointer;
+    transition: border-color .2s, background .2s;
+  }
+  .btn-outline:hover { border-color: white; background: rgba(255,255,255,0.08); }
+
+  /* TRUST BAR */
+  .trust-bar {
+    background: white;
+    border-bottom: 1px solid var(--border);
+    padding: 20px 40px;
+    display: flex;
+    justify-content: center;
+    gap: 48px;
+    flex-wrap: wrap;
+  }
+  .trust-item { display: flex; align-items: center; gap: 10px; font-size: 0.88rem; font-weight: 500; color: var(--muted); }
+  .trust-icon { font-size: 1.2rem; }
+
+  /* SECTIONS */
+  .section { padding: 72px 40px; max-width: 1200px; margin: 0 auto; }
+  .section-label {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--teal);
+    margin-bottom: 12px;
+  }
+  .section-title { font-size: clamp(1.6rem, 3vw, 2.4rem); color: var(--navy); margin-bottom: 16px; }
+  .section-sub { font-size: 1.05rem; color: var(--muted); max-width: 580px; line-height: 1.7; margin-bottom: 48px; }
+
+  /* CATEGORIES */
+  .categories-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 20px; }
+  .category-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 28px 24px;
+    cursor: pointer;
+    transition: box-shadow .2s, transform .2s, border-color .2s;
+    text-align: center;
+  }
+  .category-card:hover { box-shadow: 0 8px 24px rgba(0,0,0,0.09); transform: translateY(-3px); border-color: var(--teal); }
+  .cat-icon { font-size: 2rem; margin-bottom: 12px; }
+  .cat-name { font-family: 'Playfair Display', serif; font-size: 1.1rem; color: var(--navy); margin-bottom: 6px; }
+  .cat-count { font-size: 0.8rem; color: var(--muted); }
+
+  /* HOW IT WORKS */
+  .how-bg { background: linear-gradient(135deg, #f0f7f6 0%, #e8f4f2 100%); }
+  .how-inner { max-width: 1200px; margin: 0 auto; padding: 72px 40px; }
+  .steps-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 32px; }
+  .step-card {
+    background: white;
+    border-radius: 12px;
+    padding: 32px 28px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.05);
+    cursor: pointer;
+    transition: box-shadow .2s, transform .2s;
+    position: relative;
+  }
+  .step-card:hover { box-shadow: 0 8px 28px rgba(0,0,0,0.1); transform: translateY(-3px); }
+  .step-num {
+    width: 40px; height: 40px;
+    background: var(--teal);
+    color: white;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 700; font-size: 1rem;
+    margin-bottom: 16px;
+  }
+  .step-card h3 { font-size: 1.1rem; color: var(--navy); margin-bottom: 10px; }
+  .step-card p { font-size: 0.9rem; color: var(--muted); line-height: 1.65; }
+
+  /* ARTICLES GRID */
+  .articles-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 28px; }
+  .article-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: box-shadow .2s, transform .2s;
+  }
+  .article-card:hover { box-shadow: 0 8px 24px rgba(0,0,0,0.1); transform: translateY(-3px); }
+  .article-thumb {
+    height: 180px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 3rem;
+  }
+  .article-body { padding: 24px; }
+  .article-tag {
+    display: inline-block;
+    background: #e8f4f2;
+    color: var(--teal);
+    font-size: 0.72rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    padding: 4px 10px;
+    border-radius: 4px;
+    margin-bottom: 10px;
+  }
+  .article-card h3 { font-size: 1.1rem; color: var(--navy); margin-bottom: 8px; line-height: 1.4; }
+  .article-card p { font-size: 0.875rem; color: var(--muted); line-height: 1.6; }
+  .article-meta { display: flex; align-items: center; gap: 12px; margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--border); font-size: 0.8rem; color: var(--muted); }
+  .read-more { color: var(--teal); font-weight: 600; margin-left: auto; }
+
+  /* FEATURES GRID */
+  .features-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 28px; }
+  .feature-card { display: flex; gap: 18px; align-items: flex-start; padding: 28px; background: white; border-radius: 12px; border: 1px solid var(--border); }
+  .feature-icon { font-size: 1.8rem; flex-shrink: 0; }
+  .feature-card h3 { font-size: 1rem; color: var(--navy); margin-bottom: 6px; }
+  .feature-card p { font-size: 0.875rem; color: var(--muted); line-height: 1.65; }
+
+  /* CALCULATOR */
+  .calc-bg { background: var(--navy); color: white; }
+  .calc-inner { max-width: 800px; margin: 0 auto; padding: 72px 40px; text-align: center; }
+  .calc-inner .section-title { color: white; }
+  .calc-inner .section-sub { color: rgba(255,255,255,0.65); margin-left: auto; margin-right: auto; }
+  .calc-box {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 16px;
+    padding: 40px;
+    margin-top: 36px;
+  }
+  .calc-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; text-align: left; margin-bottom: 28px; }
+  .field label { display: block; font-size: 0.82rem; font-weight: 600; color: rgba(255,255,255,0.6); margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.06em; }
+  .field input, .field select {
+    width: 100%;
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 8px;
+    color: white;
+    padding: 12px 16px;
+    font-size: 1rem;
+    font-family: 'DM Sans', sans-serif;
+    outline: none;
+    transition: border-color .2s;
+  }
+  .field input::placeholder { color: rgba(255,255,255,0.35); }
+  .field input:focus, .field select:focus { border-color: var(--teal-light); }
+  .field select option { background: var(--navy); }
+  .calc-result {
+    background: rgba(26,138,122,0.2);
+    border: 1px solid rgba(125,211,200,0.3);
+    border-radius: 10px;
+    padding: 24px;
+    margin-bottom: 24px;
+    display: none;
+  }
+  .calc-result-num { font-size: 2.4rem; font-family: 'Playfair Display', serif; color: var(--teal-light); }
+  .calc-result p { color: rgba(255,255,255,0.65); font-size: 0.875rem; margin-top: 6px; }
+
+  /* TESTIMONIALS */
+  .testimonials-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 28px; }
+  .testimonial {
+    background: white;
+    border-radius: 12px;
+    padding: 32px;
+    border: 1px solid var(--border);
+    position: relative;
+  }
+  .stars { color: var(--gold); font-size: 1rem; margin-bottom: 16px; letter-spacing: 2px; }
+  .testimonial blockquote { font-size: 0.95rem; color: var(--text); line-height: 1.7; margin-bottom: 20px; font-style: italic; }
+  .reviewer { font-size: 0.875rem; font-weight: 600; color: var(--navy); }
+  .reviewer span { font-weight: 400; color: var(--muted); }
+
+  /* SMS OPT-IN */
+  .optin-bg { background: linear-gradient(135deg, var(--teal) 0%, #0f6b5c 100%); }
+  .optin-inner { max-width: 600px; margin: 0 auto; padding: 80px 40px; text-align: center; color: white; }
+  .optin-inner h2 { font-size: 2rem; margin-bottom: 16px; }
+  .optin-inner p { color: rgba(255,255,255,0.75); margin-bottom: 32px; line-height: 1.7; }
+  .optin-form { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; margin-bottom: 20px; }
+  .optin-form input {
+    flex: 1; min-width: 240px;
+    padding: 14px 20px;
+    border-radius: 8px;
+    border: none;
+    font-size: 1rem;
+    font-family: 'DM Sans', sans-serif;
+    outline: none;
+  }
+  .optin-form button {
+    background: var(--navy);
+    color: white;
+    border: none;
+    padding: 14px 28px;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    transition: background .2s;
+  }
+  .optin-form button:hover { background: #0a1c33; }
+  .optin-disclaimer { font-size: 0.72rem; color: rgba(255,255,255,0.5); line-height: 1.6; }
+  .optin-checkbox-wrap {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 16px;
+    text-align: left;
+    max-width: 520px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .optin-checkbox-wrap input[type="checkbox"] {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 18px;
+    height: 18px;
+    min-width: 18px;
+    border: 2px solid rgba(255,255,255,0.4);
+    border-radius: 4px;
+    background: rgba(255,255,255,0.08);
+    cursor: pointer;
+    margin-top: 1px;
+    transition: background .15s, border-color .15s;
+    position: relative;
+  }
+  .optin-checkbox-wrap input[type="checkbox"]:checked {
+    background: var(--teal-light);
+    border-color: var(--teal-light);
+  }
+  .optin-checkbox-wrap input[type="checkbox"]:checked::after {
+    content: '';
+    position: absolute;
+    left: 3px; top: 0px;
+    width: 5px; height: 9px;
+    border: 2px solid var(--navy);
+    border-top: none;
+    border-left: none;
+    transform: rotate(45deg);
+  }
+  .optin-checkbox-wrap label {
+    font-size: 0.72rem;
+    color: rgba(255,255,255,0.6);
+    line-height: 1.6;
+    cursor: pointer;
+  }
+  .optin-checkbox-wrap label a { color: rgba(255,255,255,0.8); text-decoration: underline; }
+  .optin-btn-disabled { opacity: 0.45; cursor: not-allowed !important; }
+  /* inline optin checkbox */
+  .inline-optin .optin-checkbox-wrap label { color: rgba(255,255,255,0.55); font-size: 0.68rem; }
+
+  /* FOOTER */
+  footer { background: var(--navy); color: rgba(255,255,255,0.55); padding: 64px 40px 32px; }
+  .footer-grid { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 48px; margin-bottom: 48px; }
+  .footer-brand-name { font-family: 'Playfair Display', serif; font-size: 1.4rem; color: white; margin-bottom: 8px; }
+  .footer-brand-name span { color: var(--teal-light); }
+  .footer-brand-badge {
+    display: inline-block;
+    background: rgba(125,211,200,0.1);
+    border: 1px solid rgba(125,211,200,0.25);
+    color: var(--teal-light);
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 4px 12px;
+    border-radius: 20px;
+    margin-bottom: 14px;
+  }
+  .footer-brand p { font-size: 0.85rem; line-height: 1.7; max-width: 280px; }
+  .footer-col h4 { color: white; font-family: 'DM Sans', sans-serif; font-size: 0.82rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 16px; }
+  .footer-col ul { list-style: none; }
+  .footer-col ul li { margin-bottom: 10px; }
+  .footer-col ul li a { font-size: 0.875rem; color: rgba(255,255,255,0.5); transition: color .2s; cursor: pointer; }
+  .footer-col ul li a:hover { color: var(--teal-light); }
+  .footer-bottom { max-width: 1200px; margin: 0 auto; border-top: 1px solid rgba(255,255,255,0.08); padding-top: 28px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 16px; font-size: 0.8rem; }
+  .footer-bottom a { color: rgba(255,255,255,0.4); transition: color .2s; }
+  .footer-bottom a:hover { color: var(--teal-light); }
+
+  /* ARTICLE PAGE */
+  .article-page { max-width: 800px; margin: 0 auto; padding: 60px 40px; }
+  .article-page-tag { display: inline-block; background: #e8f4f2; color: var(--teal); font-size: 0.75rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.07em; padding: 5px 12px; border-radius: 4px; margin-bottom: 16px; }
+  .article-page h1 { font-size: clamp(1.8rem, 3vw, 2.6rem); color: var(--navy); margin-bottom: 20px; line-height: 1.2; }
+  .article-page-meta { display: flex; align-items: center; gap: 20px; font-size: 0.85rem; color: var(--muted); padding: 20px 0; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); margin-bottom: 36px; }
+  .article-page-content { font-size: 1.05rem; line-height: 1.8; color: #2d3748; }
+  .article-page-content h2 { font-size: 1.5rem; color: var(--navy); margin: 40px 0 16px; }
+  .article-page-content h3 { font-size: 1.2rem; color: var(--navy); margin: 28px 0 12px; }
+  .article-page-content p { margin-bottom: 20px; }
+  .article-page-content ul, .article-page-content ol { margin: 0 0 20px 24px; }
+  .article-page-content li { margin-bottom: 10px; }
+  .callout {
+    background: linear-gradient(135deg, #e8f4f2, #d1ede9);
+    border-left: 4px solid var(--teal);
+    border-radius: 0 8px 8px 0;
+    padding: 20px 24px;
+    margin: 32px 0;
+  }
+  .callout strong { color: var(--teal); display: block; margin-bottom: 6px; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.06em; }
+  .key-takeaways {
+    background: var(--navy);
+    color: white;
+    border-radius: 12px;
+    padding: 28px 32px;
+    margin: 40px 0;
+  }
+  .key-takeaways h3 { color: var(--teal-light); margin-bottom: 16px; font-size: 1.1rem; }
+  .key-takeaways ul { list-style: none; }
+  .key-takeaways li { padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,0.08); font-size: 0.95rem; color: rgba(255,255,255,0.85); padding-left: 20px; position: relative; }
+  .key-takeaways li::before { content: '✓'; position: absolute; left: 0; color: var(--teal-light); font-weight: 700; }
+  .key-takeaways li:last-child { border-bottom: none; }
+  .back-link { display: inline-flex; align-items: center; gap: 8px; color: var(--teal); font-weight: 600; font-size: 0.9rem; cursor: pointer; margin-bottom: 32px; }
+  .back-link:hover { color: #156b5d; }
+
+  /* GUIDES PAGE */
+  .guides-header { background: var(--navy); color: white; padding: 60px 40px; text-align: center; }
+  .guides-header h1 { font-size: 2.4rem; margin-bottom: 12px; }
+  .guides-header p { color: rgba(255,255,255,0.65); font-size: 1.05rem; }
+  .filter-bar { background: white; border-bottom: 1px solid var(--border); padding: 20px 40px; display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; }
+  .filter-btn {
+    padding: 8px 20px;
+    border-radius: 20px;
+    border: 1px solid var(--border);
+    font-size: 0.875rem;
+    font-weight: 500;
+    cursor: pointer;
+    background: white;
+    color: var(--muted);
+    font-family: 'DM Sans', sans-serif;
+    transition: all .2s;
+  }
+  .filter-btn.active, .filter-btn:hover { background: var(--teal); color: white; border-color: var(--teal); }
+
+  /* ABOUT PAGE */
+  .about-hero { background: var(--navy); color: white; padding: 72px 40px; text-align: center; }
+  .about-hero h1 { font-size: 2.4rem; margin-bottom: 16px; }
+  .about-hero p { color: rgba(255,255,255,0.65); max-width: 560px; margin: 0 auto; font-size: 1.05rem; line-height: 1.7; }
+  .about-section { max-width: 900px; margin: 0 auto; padding: 60px 40px; }
+  .team-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 28px; margin-top: 40px; }
+  .team-card { text-align: center; }
+  .team-avatar { width: 80px; height: 80px; border-radius: 50%; background: linear-gradient(135deg, var(--teal), var(--navy)); display: flex; align-items: center; justify-content: center; font-size: 1.8rem; margin: 0 auto 14px; }
+  .team-card h3 { font-size: 1rem; color: var(--navy); margin-bottom: 4px; }
+  .team-card p { font-size: 0.82rem; color: var(--muted); }
+  .standards-list { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 28px; }
+  .standards-list li { display: flex; gap: 12px; align-items: flex-start; font-size: 0.925rem; color: var(--text); line-height: 1.5; }
+  .check { color: var(--teal); font-weight: 700; flex-shrink: 0; font-size: 1.1rem; }
+
+  /* LEGAL PAGES */
+  .legal-page { max-width: 800px; margin: 0 auto; padding: 60px 40px; }
+  .legal-page h1 { font-size: 2rem; color: var(--navy); margin-bottom: 8px; }
+  .legal-page .updated { color: var(--muted); font-size: 0.85rem; margin-bottom: 36px; }
+  .legal-page h2 { font-size: 1.25rem; color: var(--navy); margin: 32px 0 12px; }
+  .legal-page p, .legal-page li { font-size: 0.95rem; line-height: 1.75; color: #374151; margin-bottom: 14px; }
+  .legal-page ul { margin-left: 24px; }
+
+  /* CONTACT PAGE */
+  .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; max-width: 1000px; margin: 0 auto; padding: 60px 40px; }
+  .contact-form input, .contact-form textarea, .contact-form select {
+    width: 100%;
+    padding: 12px 16px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.95rem;
+    margin-bottom: 16px;
+    outline: none;
+    transition: border-color .2s;
+    background: white;
+  }
+  .contact-form input:focus, .contact-form textarea:focus { border-color: var(--teal); }
+  .contact-form textarea { height: 140px; resize: vertical; }
+  .contact-form label { display: block; font-size: 0.82rem; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 6px; }
+  .contact-info h3 { font-size: 1.3rem; color: var(--navy); margin-bottom: 20px; }
+  .contact-info-item { display: flex; gap: 14px; margin-bottom: 24px; align-items: flex-start; }
+  .ci-icon { font-size: 1.4rem; }
+  .ci-label { font-size: 0.8rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); margin-bottom: 4px; }
+  .ci-value { font-size: 0.95rem; color: var(--text); }
+
+  /* INLINE OPTIN */
+  .inline-optin {
+    background: linear-gradient(135deg, var(--teal), #0f6b5c);
+    border-radius: 12px;
+    padding: 32px;
+    margin: 40px 0;
+    color: white;
+    text-align: center;
+  }
+  .inline-optin h3 { font-size: 1.3rem; margin-bottom: 10px; }
+  .inline-optin p { color: rgba(255,255,255,0.75); margin-bottom: 20px; font-size: 0.9rem; }
+  .inline-optin-form { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; margin-bottom: 12px; }
+  .inline-optin-form input { flex: 1; min-width: 200px; padding: 12px 16px; border-radius: 6px; border: none; font-size: 0.95rem; font-family: 'DM Sans', sans-serif; outline: none; }
+  .inline-optin-form button { background: var(--navy); color: white; border: none; padding: 12px 22px; border-radius: 6px; font-size: 0.95rem; font-weight: 600; cursor: pointer; font-family: 'DM Sans', sans-serif; }
+  .inline-optin .optin-disclaimer { font-size: 0.68rem; color: rgba(255,255,255,0.45); }
+
+  @media(max-width:768px) {
+    nav { padding: 0 20px; }
+    .nav-links { display: none; }
+    .hero, .section { padding-left: 20px; padding-right: 20px; }
+    .how-inner, .calc-inner, .optin-inner { padding-left: 20px; padding-right: 20px; }
+    .calc-fields { grid-template-columns: 1fr; }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+    .contact-grid { grid-template-columns: 1fr; }
+    .standards-list { grid-template-columns: 1fr; }
+    .article-page { padding: 40px 20px; }
+    .legal-page, .about-section { padding-left: 20px; padding-right: 20px; }
+    .guides-header, .about-hero { padding-left: 20px; padding-right: 20px; }
+    .filter-bar { padding: 16px 20px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="top-bar">
+  A brand by <a href="https://adsyncmedia.com" target="_blank">ADSYNC MEDIA</a> &nbsp;·&nbsp; Independent editorial resource for homeowners
+</div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo" data-action="showPage('home')">Home<span>Finance</span>Hub</div>
+  <ul class="nav-links">
+    <li><a href="javascript:void(0)" data-action="showGuidesFilter('All')">Guides</a></li>
+    <li><a href="javascript:void(0)" data-action="showPage('about')">About</a></li>
+    <li><a href="javascript:void(0)" data-action="showPage('contact')">Contact</a></li>
+    <li><a href="javascript:void(0)" data-action="scrollToOptin()" class="nav-cta">Get Free Tips</a></li>
+  </ul>
+</nav>
+
+<!-- ============ HOME PAGE ============ -->
+<div id="page-home" class="page active">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-badge">Trusted by 120,000+ Homeowners</div>
+    <h1>Own Your Home <em>With Confidence</em></h1>
+    <p>We help homeowners navigate every financial decision that comes with owning a home — clearly, honestly, and without the jargon.</p>
+    <div class="hero-actions">
+      <button class="btn-primary" data-action="showGuidesFilter('All')">Browse All Guides</button>
+      <button class="btn-outline" data-action="scrollToOptin()">Get Free SMS Tips</button>
+    </div>
+  </div>
+
+  <!-- TRUST BAR -->
+  <div class="trust-bar">
+    <div class="trust-item"><span class="trust-icon">📰</span> Independent Editorial Content</div>
+    <div class="trust-item"><span class="trust-icon">🔒</span> No Data Selling</div>
+    <div class="trust-item"><span class="trust-icon">✅</span> Expert-Reviewed Guides</div>
+    <div class="trust-item"><span class="trust-icon">📱</span> Free SMS Insights</div>
+    <div class="trust-item"><span class="trust-icon">🏠</span> 14+ In-Depth Articles</div>
+  </div>
+
+  <!-- CATEGORIES -->
+  <div class="section">
+    <div class="section-label">Explore Topics</div>
+    <h2 class="section-title">Everything You Need as a Homeowner</h2>
+    <p class="section-sub">From buying to selling — and everything in between — we cover the financial topics that matter most to homeowners.</p>
+    <div class="categories-grid">
+      <div class="category-card" data-action="showGuidesFilter('Mortgages')">
+        <div class="cat-icon">🏦</div>
+        <div class="cat-name">Mortgages</div>
+        <div class="cat-count">5 guides</div>
+      </div>
+      <div class="category-card" data-action="showGuidesFilter('Home Equity')">
+        <div class="cat-icon">💰</div>
+        <div class="cat-name">Home Equity</div>
+        <div class="cat-count">3 guides</div>
+      </div>
+      <div class="category-card" data-action="showGuidesFilter('Insurance')">
+        <div class="cat-icon">🛡️</div>
+        <div class="cat-name">Insurance</div>
+        <div class="cat-count">2 guides</div>
+      </div>
+      <div class="category-card" data-action="showGuidesFilter('Taxes')">
+        <div class="cat-icon">📋</div>
+        <div class="cat-name">Taxes</div>
+        <div class="cat-count">2 guides</div>
+      </div>
+      <div class="category-card" data-action="showGuidesFilter('Buying & Selling')">
+        <div class="cat-icon">🔑</div>
+        <div class="cat-name">Buying & Selling</div>
+        <div class="cat-count">2 guides</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- HOW IT WORKS -->
+  <div class="how-bg">
+    <div class="how-inner">
+      <div class="section-label">How It Works</div>
+      <h2 class="section-title">Your Home Finance Journey, Simplified</h2>
+      <p class="section-sub">We break down home finance into clear, manageable steps so you always know where you stand.</p>
+      <div class="steps-grid">
+        <div class="step-card" data-action="showGuidesFilter('All')">
+          <div class="step-num">1</div>
+          <h3>Explore Your Topic</h3>
+          <p>Browse our library of homeowner guides covering mortgages, equity, taxes, insurance, and more. Find what's relevant to you right now.</p>
+        </div>
+        <div class="step-card" data-action="showGuidesFilter('All')">
+          <div class="step-num">2</div>
+          <h3>Understand Your Options</h3>
+          <p>We explain your full range of options — from mortgage structures to home equity products — so you know exactly what's available before you act.</p>
+        </div>
+        <div class="step-card" data-action="scrollToOptin()">
+          <div class="step-num">3</div>
+          <h3>Get Personalized Insights</h3>
+          <p>Sign up for our free SMS tips and receive timely insights on rates, equity, and homeownership strategy delivered straight to your phone.</p>
+        </div>
+        <div class="step-card" data-action="showGuidesFilter('All')">
+          <div class="step-num">4</div>
+          <h3>Make a Confident Decision</h3>
+          <p>Armed with the right knowledge, you can approach any lender, advisor, or agent knowing exactly what questions to ask and what to expect.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FEATURED ARTICLES -->
+  <div class="section">
+    <div class="section-label">Featured Guides</div>
+    <h2 class="section-title">Homeowner Guides & Articles</h2>
+    <p class="section-sub">Practical, jargon-free articles written to help you make smarter home finance decisions.</p>
+    <div class="articles-grid">
+      <div class="article-card" data-id="0">
+        <div class="article-thumb" style="background:linear-gradient(135deg,#e8f4f2,#c5e8e2)">🏦</div>
+        <div class="article-body">
+          <span class="article-tag">Mortgages</span>
+          <h3>Mortgage 101: Everything First-Time Buyers Need to Know</h3>
+          <p>A complete breakdown of how mortgages work, what affects your rate, and how to prepare for the application process.</p>
+          <div class="article-meta">📅 8 min read <span class="read-more">Read Guide →</span></div>
+        </div>
+      </div>
+      <div class="article-card" data-id="1">
+        <div class="article-thumb" style="background:linear-gradient(135deg,#fef9ec,#fdefc8)">💰</div>
+        <div class="article-body">
+          <span class="article-tag">Home Equity</span>
+          <h3>Home Equity Options: What's Available to Homeowners?</h3>
+          <p>From home equity loans to lines of credit — here's how to think through which option fits your goals.</p>
+          <div class="article-meta">📅 7 min read <span class="read-more">Read Guide →</span></div>
+        </div>
+      </div>
+      <div class="article-card" data-id="2">
+        <div class="article-thumb" style="background:linear-gradient(135deg,#fde8e8,#f9c5c5)">📊</div>
+        <div class="article-body">
+          <span class="article-tag">Mortgages</span>
+          <h3>How Your Credit Score Affects Your Mortgage Rate</h3>
+          <p>Even a 20-point difference in your credit score can cost — or save — you thousands. Here's what you need to know.</p>
+          <div class="article-meta">📅 6 min read <span class="read-more">Read Guide →</span></div>
+        </div>
+      </div>
+      <div class="article-card" data-id="3">
+        <div class="article-thumb" style="background:linear-gradient(135deg,#e8edf8,#c5d0f0)">🛡️</div>
+        <div class="article-body">
+          <span class="article-tag">Insurance</span>
+          <h3>Homeowners Insurance: What It Covers and What It Doesn't</h3>
+          <p>Most homeowners are surprised by what their policy doesn't cover. Make sure you're not one of them.</p>
+          <div class="article-meta">📅 6 min read <span class="read-more">Read Guide →</span></div>
+        </div>
+      </div>
+      <div class="article-card" data-id="4">
+        <div class="article-thumb" style="background:linear-gradient(135deg,#f3e8fa,#dfc5f5)">📋</div>
+        <div class="article-body">
+          <span class="article-tag">Taxes</span>
+          <h3>Property Tax Deductions: Are You Leaving Money on the Table?</h3>
+          <p>A rundown of the homeowner tax deductions most people miss — and how to make sure you claim what you're owed.</p>
+          <div class="article-meta">📅 7 min read <span class="read-more">Read Guide →</span></div>
+        </div>
+      </div>
+      <div class="article-card" data-id="5">
+        <div class="article-thumb" style="background:linear-gradient(135deg,#e8f4f2,#b2ddd7)">📈</div>
+        <div class="article-body">
+          <span class="article-tag">Mortgages</span>
+          <h3>How to Read the Rate Environment as a Homeowner</h3>
+          <p>Interest rates affect nearly every home finance decision. Here's how to interpret rate movements and what they mean for you.</p>
+          <div class="article-meta">📅 5 min read <span class="read-more">Read Guide →</span></div>
+        </div>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:36px">
+      <button class="btn-primary" data-action="showGuidesFilter('All')">View All 14 Guides →</button>
+    </div>
+  </div>
+
+  <!-- FEATURES -->
+  <div style="background:white;padding:72px 0;">
+    <div class="section" style="padding-top:0;padding-bottom:0">
+      <div class="section-label">Why HomeFinanceHub</div>
+      <h2 class="section-title">Built for Homeowners, Not Lenders</h2>
+      <p class="section-sub">We're an independent editorial resource. Our only goal is to help you make the most informed home finance decisions possible.</p>
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon">✍️</div>
+          <div>
+            <h3>Expert-Written Content</h3>
+            <p>All guides are written and reviewed by finance professionals with deep expertise in real estate and mortgage lending.</p>
+          </div>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">⚖️</div>
+          <div>
+            <h3>No Conflicts of Interest</h3>
+            <p>We don't take commissions or kickbacks. Our editorial team is independent of any lenders, brokers, or financial services companies.</p>
+          </div>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🔄</div>
+          <div>
+            <h3>Always Up to Date</h3>
+            <p>The mortgage and housing markets change constantly. We update our guides regularly to reflect current rates, rules, and programs.</p>
+          </div>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">📱</div>
+          <div>
+            <h3>Free SMS Insights</h3>
+            <p>Opt in to receive occasional homeownership tips by text. No spam, no selling — just useful information when it matters.</p>
+          </div>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🎯</div>
+          <div>
+            <h3>Practical, Actionable Advice</h3>
+            <p>We skip the fluff. Every article ends with clear takeaways you can act on — whether you're buying, holding, or selling.</p>
+          </div>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🔒</div>
+          <div>
+            <h3>Your Privacy Protected</h3>
+            <p>We never sell or share your personal data with third parties. What you tell us stays with us, period.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CALCULATOR -->
+  <div class="calc-bg">
+    <div class="calc-inner">
+      <div class="section-label" style="color:var(--teal-light)">Tools</div>
+      <h2 class="section-title">Mortgage Savings Estimator</h2>
+      <p class="section-sub">Enter your current loan details to see how much you could save with a lower interest rate.</p>
+      <div class="calc-box">
+        <div class="calc-fields">
+          <div class="field">
+            <label>Loan Balance ($)</label>
+            <input type="number" id="calc-balance" placeholder="e.g. 350000">
+          </div>
+          <div class="field">
+            <label>Current Rate (%)</label>
+            <input type="number" id="calc-rate" step="0.1" placeholder="e.g. 6.5">
+          </div>
+          <div class="field">
+            <label>New Rate (%)</label>
+            <input type="number" id="calc-newrate" step="0.1" placeholder="e.g. 5.8">
+          </div>
+          <div class="field">
+            <label>Remaining Term</label>
+            <select id="calc-term">
+              <option value="360">30 years</option>
+              <option value="300">25 years</option>
+              <option value="240">20 years</option>
+              <option value="180">15 years</option>
+            </select>
+          </div>
+        </div>
+        <div class="calc-result" id="calc-result">
+          <div class="calc-result-num" id="calc-saving">$0</div>
+          <p id="calc-saving-annual">Estimated monthly savings with a lower rate</p>
+        </div>
+        <button class="btn-primary" data-action="calcSavings()" style="width:100%;margin-bottom:12px">Calculate My Savings</button>
+        <p style="font-size:0.75rem;color:rgba(255,255,255,0.35);">For educational purposes only. Actual savings depend on loan terms and lender fees. Consult a licensed mortgage professional.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- TESTIMONIALS -->
+  <div class="section">
+    <div class="section-label">Real Readers</div>
+    <h2 class="section-title">What Homeowners Are Saying</h2>
+    <p class="section-sub">Thousands of homeowners use HomeFinanceHub to make more confident financial decisions.</p>
+    <div class="testimonials-grid">
+      <div class="testimonial">
+        <div class="stars">★★★★★</div>
+        <blockquote>"I had no idea what home equity options were available before I found these guides. Clear, honest, and actually useful. I finally felt ready to talk to a lender."</blockquote>
+        <div class="reviewer">James T. <span>— Homeowner since 2019</span></div>
+      </div>
+      <div class="testimonial">
+        <div class="stars">★★★★★</div>
+        <blockquote>"The property tax deductions guide saved me real money. I had no idea I was leaving deductions on the table for two years. This site is genuinely helpful."</blockquote>
+        <div class="reviewer">Priya K. <span>— First-time buyer</span></div>
+      </div>
+      <div class="testimonial">
+        <div class="stars">★★★★★</div>
+        <blockquote>"The SMS tips are perfect — I get one or two a month with practical info about rates and home equity. Not spammy at all, just genuinely useful."</blockquote>
+        <div class="reviewer">Marcus L. <span>— Subscriber since 2023</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- OPT-IN -->
+  <div class="optin-bg" id="optin">
+    <div class="optin-inner">
+      <h2>Get Free Homeowner Insights by Text</h2>
+      <p>Occasional insights on mortgage rates, home equity, and smart homeownership decisions — sent directly to your phone. Unsubscribe anytime.</p>
+      <div class="optin-form">
+        <input type="tel" placeholder="Enter your mobile number">
+        <button id="optin-btn-1" class="optin-btn-disabled" disabled data-action="submitOptin(this)">Send Me Tips</button>
+      </div>
+      <div class="optin-checkbox-wrap">
+        <input type="checkbox" id="optin-chk-1" data-action="toggleOptinBtn('optin-chk-1','optin-btn-1')">
+        <label for="optin-chk-1">By checking this box, I agree to receive recurring automated marketing text messages from HomeFinanceHub, a brand of Adsync Media, at the number provided. Msg &amp; data rates may apply. Msg frequency varies. Reply STOP to cancel, HELP for help. See <a href="javascript:void(0)" data-action="showPage('privacy')">Privacy Policy</a> and <a href="javascript:void(0)" data-action="showPage('terms')">Terms</a>.</label>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="footer-brand-name">Home<span>Finance</span>Hub</div>
+        <div class="footer-brand-badge">A Brand by Adsync Media</div>
+        <p>An independent editorial resource helping homeowners navigate every financial decision that comes with owning a home.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Topics</h4>
+        <ul>
+          <li><a href="javascript:void(0)" data-action="showGuidesFilter('Mortgages')">Mortgages</a></li>
+          <li><a href="javascript:void(0)" data-action="showGuidesFilter('Home Equity')">Home Equity</a></li>
+          <li><a href="javascript:void(0)" data-action="showGuidesFilter('Insurance')">Insurance</a></li>
+          <li><a href="javascript:void(0)" data-action="showGuidesFilter('Taxes')">Taxes</a></li>
+          <li><a href="javascript:void(0)" data-action="showGuidesFilter('Buying & Selling')">Buying & Selling</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="javascript:void(0)" data-action="showPage('about')">About Us</a></li>
+          <li><a href="javascript:void(0)" data-action="showPage('contact')">Contact</a></li>
+          <li><a href="https://adsyncmedia.com" target="_blank">Adsync Media</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Legal</h4>
+        <ul>
+          <li><a href="javascript:void(0)" data-action="showPage('privacy')">Privacy Policy</a></li>
+          <li><a href="javascript:void(0)" data-action="showPage('terms')">Terms of Service</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2025 HomeFinanceHub, a brand of <a href="https://adsyncmedia.com" target="_blank">Adsync Media</a>. All rights reserved.</span>
+      <span><a href="javascript:void(0)" data-action="showPage('privacy')">Privacy</a> · <a href="javascript:void(0)" data-action="showPage('terms')">Terms</a> · <a href="javascript:void(0)" data-action="showPage('contact')">Contact</a></span>
+    </div>
+  </footer>
+
+</div><!-- end home -->
+
+<!-- ============ GUIDES PAGE ============ -->
+<div id="page-guides" class="page">
+  <div class="guides-header">
+    <h1>Homeowner Guides & Articles</h1>
+    <p>14 in-depth, expert-reviewed guides covering every major home finance topic.</p>
+  </div>
+  <div class="filter-bar" id="filter-bar">
+    <button class="filter-btn active" data-action="filterGuides('All', this)">All</button>
+    <button class="filter-btn" data-action="filterGuides('Mortgages', this)">Mortgages</button>
+    <button class="filter-btn" data-action="filterGuides('Home Equity', this)">Home Equity</button>
+    <button class="filter-btn" data-action="filterGuides('Insurance', this)">Insurance</button>
+    <button class="filter-btn" data-action="filterGuides('Taxes', this)">Taxes</button>
+    <button class="filter-btn" data-action="filterGuides('Buying & Selling', this)">Buying & Selling</button>
+  </div>
+  <div class="section">
+    <div class="articles-grid" id="guides-grid"></div>
+  </div>
+  <div class="optin-bg">
+    <div class="optin-inner">
+      <h2>Stay Informed as a Homeowner</h2>
+      <p>Get occasional SMS tips on rates, home equity, and homeownership strategy — right to your phone.</p>
+      <div class="optin-form">
+        <input type="tel" placeholder="Enter your mobile number">
+        <button id="optin-btn-2" class="optin-btn-disabled" disabled data-action="submitOptin(this)">Send Me Tips</button>
+      </div>
+      <div class="optin-checkbox-wrap">
+        <input type="checkbox" id="optin-chk-2" data-action="toggleOptinBtn('optin-chk-2','optin-btn-2')">
+        <label for="optin-chk-2">By checking this box, I agree to receive recurring automated marketing text messages from HomeFinanceHub, a brand of Adsync Media. Msg &amp; data rates may apply. Reply STOP to cancel, HELP for help.</label>
+      </div>
+    </div>
+  </div>
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="footer-brand-name">Home<span>Finance</span>Hub</div>
+        <div class="footer-brand-badge">A Brand by Adsync Media</div>
+        <p>An independent editorial resource for homeowners.</p>
+      </div>
+      <div class="footer-col"><h4>Topics</h4><ul>
+        <li><a href="javascript:void(0)" data-action="showGuidesFilter('Mortgages')">Mortgages</a></li>
+        <li><a href="javascript:void(0)" data-action="showGuidesFilter('Home Equity')">Home Equity</a></li>
+        <li><a href="javascript:void(0)" data-action="showGuidesFilter('Insurance')">Insurance</a></li>
+        <li><a href="javascript:void(0)" data-action="showGuidesFilter('Taxes')">Taxes</a></li>
+        <li><a href="javascript:void(0)" data-action="showGuidesFilter('Buying & Selling')">Buying & Selling</a></li>
+      </ul></div>
+      <div class="footer-col"><h4>Company</h4><ul>
+        <li><a href="javascript:void(0)" data-action="showPage('about')">About</a></li>
+        <li><a href="javascript:void(0)" data-action="showPage('contact')">Contact</a></li>
+      </ul></div>
+      <div class="footer-col"><h4>Legal</h4><ul>
+        <li><a href="javascript:void(0)" data-action="showPage('privacy')">Privacy Policy</a></li>
+        <li><a href="javascript:void(0)" data-action="showPage('terms')">Terms</a></li>
+      </ul></div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2025 HomeFinanceHub, a brand of <a href="https://adsyncmedia.com" target="_blank">Adsync Media</a>.</span>
+    </div>
+  </footer>
+</div>
+
+<!-- ============ ARTICLE PAGE ============ -->
+<div id="page-article" class="page">
+  <div class="article-page">
+    <div class="back-link" data-action="showPage('guides')">← Back to Guides</div>
+    <div id="article-content"></div>
+  </div>
+  <div class="optin-bg">
+    <div class="optin-inner">
+      <h2>Get More Insights Like This</h2>
+      <p>Subscribe for free SMS tips on home finance — sent a few times a month, never spam.</p>
+      <div class="optin-form">
+        <input type="tel" placeholder="Your mobile number">
+        <button id="optin-btn-3" class="optin-btn-disabled" disabled data-action="submitOptin(this)">Subscribe</button>
+      </div>
+      <div class="optin-checkbox-wrap">
+        <input type="checkbox" id="optin-chk-3" data-action="toggleOptinBtn('optin-chk-3','optin-btn-3')">
+        <label for="optin-chk-3">By checking this box, I agree to receive recurring automated marketing text messages from HomeFinanceHub, a brand of Adsync Media. Msg &amp; data rates may apply. Reply STOP to cancel.</label>
+      </div>
+    </div>
+  </div>
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="footer-brand-name">Home<span>Finance</span>Hub</div>
+        <div class="footer-brand-badge">A Brand by Adsync Media</div>
+        <p>Independent editorial resource for homeowners.</p>
+      </div>
+      <div class="footer-col"><h4>Topics</h4><ul>
+        <li><a href="javascript:void(0)" data-action="showGuidesFilter('Mortgages')">Mortgages</a></li>
+        <li><a href="javascript:void(0)" data-action="showGuidesFilter('Home Equity')">Home Equity</a></li>
+        <li><a href="javascript:void(0)" data-action="showGuidesFilter('Insurance')">Insurance</a></li>
+        <li><a href="javascript:void(0)" data-action="showGuidesFilter('Taxes')">Taxes</a></li>
+      </ul></div>
+      <div class="footer-col"><h4>Legal</h4><ul>
+        <li><a href="javascript:void(0)" data-action="showPage('privacy')">Privacy Policy</a></li>
+        <li><a href="javascript:void(0)" data-action="showPage('terms')">Terms</a></li>
+      </ul></div>
+      <div class="footer-col"><h4>Company</h4><ul>
+        <li><a href="javascript:void(0)" data-action="showPage('about')">About</a></li>
+        <li><a href="javascript:void(0)" data-action="showPage('contact')">Contact</a></li>
+      </ul></div>
+    </div>
+    <div class="footer-bottom"><span>© 2025 HomeFinanceHub, a brand of Adsync Media.</span></div>
+  </footer>
+</div>
+
+<!-- ============ ABOUT PAGE ============ -->
+<div id="page-about" class="page">
+  <div class="about-hero">
+    <h1>About HomeFinanceHub</h1>
+    <p>We're an independent editorial team on a mission to make home finance accessible, understandable, and actionable for every American homeowner.</p>
+  </div>
+  <div class="about-section">
+    <h2 style="font-size:1.8rem;color:var(--navy);margin-bottom:16px">Our Mission</h2>
+    <p style="font-size:1.05rem;line-height:1.8;color:#374151;margin-bottom:20px">HomeFinanceHub was created to fill a gap: most home finance content online is either written by lenders trying to sell you something, or so full of jargon it's impossible to understand. We built this site to be different.</p>
+    <p style="font-size:1.05rem;line-height:1.8;color:#374151;margin-bottom:40px">Our editorial team researches, writes, and fact-checks every guide we publish. We don't take commissions, we don't sell leads, and we don't have financial relationships with the lenders we write about. Our only goal is to help you make a better decision.</p>
+
+    <h2 style="font-size:1.5rem;color:var(--navy);margin-bottom:16px">Our Editorial Standards</h2>
+    <ul class="standards-list">
+      <li><span class="check">✓</span> All articles reviewed by licensed finance professionals</li>
+      <li><span class="check">✓</span> No undisclosed affiliate relationships</li>
+      <li><span class="check">✓</span> Sources cited for all rate data and statistics</li>
+      <li><span class="check">✓</span> Articles updated when laws or rates change</li>
+      <li><span class="check">✓</span> Balanced coverage — we present options, not recommendations</li>
+      <li><span class="check">✓</span> Corrections policy: errors fixed within 48 hours</li>
+    </ul>
+
+    <h2 style="font-size:1.5rem;color:var(--navy);margin-top:48px;margin-bottom:24px">Our Team</h2>
+    <div class="team-grid">
+      <div class="team-card">
+        <div class="team-avatar">👨‍💼</div>
+        <h3>Michael Reeves</h3>
+        <p>Editor-in-Chief · 12 years in mortgage lending and financial journalism</p>
+      </div>
+      <div class="team-card">
+        <div class="team-avatar">👩‍💻</div>
+        <h3>Jessica Lin</h3>
+        <p>Senior Writer · CPA · Specializes in real estate tax strategy</p>
+      </div>
+      <div class="team-card">
+        <div class="team-avatar">👨‍🏫</div>
+        <h3>David Walsh</h3>
+        <p>Mortgage Analyst · Former loan officer · Rate and market coverage</p>
+      </div>
+      <div class="team-card">
+        <div class="team-avatar">👩‍🔬</div>
+        <h3>Sara Thompson</h3>
+        <p>Research Lead · Housing market data and homeowner surveys</p>
+      </div>
+    </div>
+
+    <div style="background:#f0f7f6;border-radius:12px;padding:32px;margin-top:48px">
+      <h2 style="font-size:1.3rem;color:var(--navy);margin-bottom:12px">Our Relationship with Adsync Media</h2>
+      <p style="font-size:0.95rem;line-height:1.75;color:#374151">HomeFinanceHub is a brand owned and operated by <a href="https://adsyncmedia.com" target="_blank" style="color:var(--teal);font-weight:600">Adsync Media</a>, a digital media company that develops consumer-focused information resources. Adsync Media provides operational support, technology infrastructure, and distribution — but does not influence our editorial content or decisions. Our editorial team operates independently.</p>
+    </div>
+  </div>
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="footer-brand-name">Home<span>Finance</span>Hub</div>
+        <div class="footer-brand-badge">A Brand by Adsync Media</div>
+        <p>Independent editorial resource for homeowners.</p>
+      </div>
+      <div class="footer-col"><h4>Topics</h4><ul>
+        <li><a href="javascript:void(0)" data-action="showGuidesFilter('Mortgages')">Mortgages</a></li>
+        <li><a href="javascript:void(0)" data-action="showGuidesFilter('Home Equity')">Home Equity</a></li>
+        <li><a href="javascript:void(0)" data-action="showGuidesFilter('Insurance')">Insurance</a></li>
+        <li><a href="javascript:void(0)" data-action="showGuidesFilter('Taxes')">Taxes</a></li>
+      </ul></div>
+      <div class="footer-col"><h4>Legal</h4><ul>
+        <li><a href="javascript:void(0)" data-action="showPage('privacy')">Privacy Policy</a></li>
+        <li><a href="javascript:void(0)" data-action="showPage('terms')">Terms</a></li>
+        <li><a href="javascript:void(0)" data-action="showPage('contact')">Contact</a></li>
+      </ul></div>
+      <div class="footer-col"><h4>Company</h4><ul>
+        <li><a href="javascript:void(0)" data-action="showPage('home')">Home</a></li>
+        <li><a href="javascript:void(0)" data-action="showGuidesFilter('All')">Guides</a></li>
+        <li><a href="https://adsyncmedia.com" target="_blank">Adsync Media</a></li>
+      </ul></div>
+    </div>
+    <div class="footer-bottom"><span>© 2025 HomeFinanceHub, a brand of Adsync Media.</span></div>
+  </footer>
+</div>
+
+<!-- ============ PRIVACY PAGE ============ -->
+<div id="page-privacy" class="page">
+  <div class="legal-page">
+    <h1>Privacy Policy</h1>
+    <p class="updated">Last updated: January 1, 2025</p>
+    <p>HomeFinanceHub ("we," "our," or "us"), a brand of Adsync Media, is committed to protecting your privacy. This Privacy Policy describes how we collect, use, and share information about you when you visit our website or sign up for SMS communications.</p>
+    <h2>Information We Collect</h2>
+    <p>We may collect the following types of information:</p>
+    <ul>
+      <li><strong>Contact information:</strong> Your phone number when you opt in to SMS messages; your name and email if you contact us.</li>
+      <li><strong>Usage data:</strong> Pages you visit, time spent on pages, browser type, and referring website (collected automatically via standard web analytics tools).</li>
+      <li><strong>Device information:</strong> IP address, device type, and operating system.</li>
+    </ul>
+    <h2>How We Use Your Information</h2>
+    <ul>
+      <li>To send SMS messages you have opted in to receive</li>
+      <li>To respond to your inquiries and support requests</li>
+      <li>To improve our website content and user experience</li>
+      <li>To analyze aggregate traffic and usage patterns</li>
+      <li>To comply with legal obligations</li>
+    </ul>
+    <h2>SMS Communications</h2>
+    <p>By providing your mobile phone number and opting in, you consent to receive recurring automated marketing text messages from HomeFinanceHub, a brand of Adsync Media, about homeownership topics, financial guidance, and related content. Message and data rates may apply. Message frequency varies.</p>
+    <p>To stop receiving SMS messages, reply <strong>STOP</strong> to any message. For help, reply <strong>HELP</strong> or contact us at support@homefinancehub.com.</p>
+    <h2>Information Sharing</h2>
+    <p>We do not sell, rent, or trade your personal information to third parties for their marketing purposes. We may share information with:</p>
+    <ul>
+      <li>Service providers who help us operate our website and send SMS messages (these providers are contractually bound to protect your data)</li>
+      <li>Adsync Media, our parent company, for operational purposes</li>
+      <li>Law enforcement or government agencies when required by law</li>
+    </ul>
+    <h2>Cookies and Tracking</h2>
+    <p>We use cookies and similar technologies to understand how visitors use our site. You can control cookie settings through your browser preferences. Disabling cookies may affect certain website features.</p>
+    <h2>Your Rights</h2>
+    <p>Depending on your location, you may have the right to access, correct, or delete personal information we hold about you. To exercise these rights, contact us at privacy@homefinancehub.com.</p>
+    <h2>Children's Privacy</h2>
+    <p>Our website is not directed at children under 13. We do not knowingly collect personal information from children under 13.</p>
+    <h2>Changes to This Policy</h2>
+    <p>We may update this Privacy Policy from time to time. We will post the updated policy on this page with a new "last updated" date.</p>
+    <h2>Contact Us</h2>
+    <p>HomeFinanceHub, a brand of Adsync Media<br>Email: privacy@homefinancehub.com</p>
+  </div>
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-brand"><div class="footer-brand-name">Home<span>Finance</span>Hub</div><div class="footer-brand-badge">A Brand by Adsync Media</div></div>
+      <div class="footer-col"><h4>Legal</h4><ul><li><a href="javascript:void(0)" data-action="showPage('privacy')">Privacy Policy</a></li><li><a href="javascript:void(0)" data-action="showPage('terms')">Terms</a></li></ul></div>
+      <div class="footer-col"><h4>Navigate</h4><ul><li><a href="javascript:void(0)" data-action="showPage('home')">Home</a></li><li><a href="javascript:void(0)" data-action="showGuidesFilter('All')">Guides</a></li><li><a href="javascript:void(0)" data-action="showPage('contact')">Contact</a></li></ul></div>
+      <div class="footer-col"></div>
+    </div>
+    <div class="footer-bottom"><span>© 2025 HomeFinanceHub, a brand of Adsync Media.</span></div>
+  </footer>
+</div>
+
+<!-- ============ TERMS PAGE ============ -->
+<div id="page-terms" class="page">
+  <div class="legal-page">
+    <h1>Terms of Service</h1>
+    <p class="updated">Last updated: January 1, 2025</p>
+    <p>These Terms of Service ("Terms") govern your use of the HomeFinanceHub website and SMS service operated by Adsync Media ("we," "our," or "us"). By using our website or SMS service, you agree to these Terms.</p>
+    <h2>Informational Purposes Only</h2>
+    <p>All content on HomeFinanceHub is provided for general educational and informational purposes only. Nothing on this website constitutes financial, legal, mortgage, tax, or investment advice. Always consult a qualified licensed professional before making financial decisions.</p>
+    <h2>SMS Terms</h2>
+    <p>By providing your mobile number and opting in, you agree to receive recurring automated marketing text messages from HomeFinanceHub, a brand of Adsync Media, at the mobile number provided. Consent is not required to purchase any goods or services.</p>
+    <ul>
+      <li>Message and data rates may apply.</li>
+      <li>Message frequency varies (typically 2–4 messages per month).</li>
+      <li>Reply <strong>STOP</strong> at any time to cancel.</li>
+      <li>Reply <strong>HELP</strong> for assistance or contact support@homefinancehub.com.</li>
+      <li>Carriers are not liable for delayed or undelivered messages.</li>
+    </ul>
+    <h2>Intellectual Property</h2>
+    <p>All content on this website — including articles, graphics, logos, and design — is owned by Adsync Media or its licensors and is protected by copyright law. You may not reproduce, distribute, or create derivative works without our express written permission.</p>
+    <h2>Disclaimer of Warranties</h2>
+    <p>HomeFinanceHub is provided "as is" without warranties of any kind. We make no representation that the content is accurate, current, or complete. Mortgage rates and financial conditions change frequently; always verify current information with a licensed professional.</p>
+    <h2>Limitation of Liability</h2>
+    <p>To the maximum extent permitted by law, Adsync Media and HomeFinanceHub shall not be liable for any indirect, incidental, or consequential damages arising from your use of this website or reliance on any content herein.</p>
+    <h2>Governing Law</h2>
+    <p>These Terms are governed by the laws of the State of California, without regard to its conflict of law provisions.</p>
+    <h2>Changes to Terms</h2>
+    <p>We reserve the right to update these Terms at any time. Continued use of the website after changes constitutes acceptance of the updated Terms.</p>
+    <h2>Contact</h2>
+    <p>HomeFinanceHub, a brand of Adsync Media<br>Email: legal@homefinancehub.com</p>
+  </div>
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-brand"><div class="footer-brand-name">Home<span>Finance</span>Hub</div><div class="footer-brand-badge">A Brand by Adsync Media</div></div>
+      <div class="footer-col"><h4>Legal</h4><ul><li><a href="javascript:void(0)" data-action="showPage('privacy')">Privacy Policy</a></li><li><a href="javascript:void(0)" data-action="showPage('terms')">Terms</a></li></ul></div>
+      <div class="footer-col"><h4>Navigate</h4><ul><li><a href="javascript:void(0)" data-action="showPage('home')">Home</a></li><li><a href="javascript:void(0)" data-action="showGuidesFilter('All')">Guides</a></li><li><a href="javascript:void(0)" data-action="showPage('contact')">Contact</a></li></ul></div>
+      <div class="footer-col"></div>
+    </div>
+    <div class="footer-bottom"><span>© 2025 HomeFinanceHub, a brand of Adsync Media.</span></div>
+  </footer>
+</div>
+
+<!-- ============ CONTACT PAGE ============ -->
+<div id="page-contact" class="page">
+  <div class="guides-header">
+    <h1>Contact Us</h1>
+    <p>Have a question, correction, or feedback? We'd love to hear from you.</p>
+  </div>
+  <div class="contact-grid">
+    <div>
+      <h2 style="font-size:1.5rem;color:var(--navy);margin-bottom:24px">Send Us a Message</h2>
+      <div class="contact-form">
+        <label>Full Name</label>
+        <input type="text" placeholder="Your name">
+        <label>Email Address</label>
+        <input type="email" placeholder="your@email.com">
+        <label>Subject</label>
+        <select>
+          <option>General Question</option>
+          <option>Content Correction</option>
+          <option>SMS Support</option>
+          <option>Partnership Inquiry</option>
+          <option>Other</option>
+        </select>
+        <label>Message</label>
+        <textarea placeholder="How can we help?"></textarea>
+        <button class="btn-primary" style="width:100%">Send Message</button>
+      </div>
+    </div>
+    <div class="contact-info">
+      <h3>Other Ways to Reach Us</h3>
+      <div class="contact-info-item">
+        <div class="ci-icon">📧</div>
+        <div>
+          <div class="ci-label">Email</div>
+          <div class="ci-value">support@homefinancehub.com</div>
+        </div>
+      </div>
+      <div class="contact-info-item">
+        <div class="ci-icon">📱</div>
+        <div>
+          <div class="ci-label">SMS Support</div>
+          <div class="ci-value">Reply HELP to any message from us</div>
+        </div>
+      </div>
+      <div class="contact-info-item">
+        <div class="ci-icon">🏢</div>
+        <div>
+          <div class="ci-label">Parent Company</div>
+          <div class="ci-value"><a href="https://adsyncmedia.com" target="_blank" style="color:var(--teal);font-weight:600">Adsync Media</a></div>
+        </div>
+      </div>
+      <div style="background:#f0f7f6;border-radius:10px;padding:20px;margin-top:28px">
+        <p style="font-size:0.875rem;color:var(--muted);line-height:1.7"><strong style="color:var(--navy)">SMS Opt-Out:</strong> To stop receiving text messages, reply <strong>STOP</strong> to any message from HomeFinanceHub. You'll be removed from our list immediately.</p>
+      </div>
+    </div>
+  </div>
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-brand"><div class="footer-brand-name">Home<span>Finance</span>Hub</div><div class="footer-brand-badge">A Brand by Adsync Media</div></div>
+      <div class="footer-col"><h4>Topics</h4><ul>
+        <li><a href="javascript:void(0)" data-action="showGuidesFilter('Mortgages')">Mortgages</a></li>
+        <li><a href="javascript:void(0)" data-action="showGuidesFilter('Home Equity')">Home Equity</a></li>
+        <li><a href="javascript:void(0)" data-action="showGuidesFilter('Taxes')">Taxes</a></li>
+      </ul></div>
+      <div class="footer-col"><h4>Legal</h4><ul><li><a href="javascript:void(0)" data-action="showPage('privacy')">Privacy Policy</a></li><li><a href="javascript:void(0)" data-action="showPage('terms')">Terms</a></li></ul></div>
+      <div class="footer-col"><h4>Company</h4><ul><li><a href="javascript:void(0)" data-action="showPage('home')">Home</a></li><li><a href="javascript:void(0)" data-action="showPage('about')">About</a></li></ul></div>
+    </div>
+    <div class="footer-bottom"><span>© 2025 HomeFinanceHub, a brand of Adsync Media.</span></div>
+  </footer>
+</div>
+
+<script>
+// ===== ARTICLE DATA =====
+var articles = [
+  {
+    id: 0,
+    tag: 'Mortgages',
+    emoji: '🏦',
+    bg: 'linear-gradient(135deg,#e8f4f2,#c5e8e2)',
+    title: 'Mortgage 101: Everything First-Time Buyers Need to Know',
+    author: 'David Walsh',
+    date: 'March 15, 2025',
+    readTime: '8 min read',
+    summary: 'A complete breakdown of how mortgages work, what affects your rate, and how to prepare for the application process.',
+    content: '<p>Buying a home is the largest financial transaction most people ever make — and the mortgage you choose shapes your finances for decades. This guide covers everything first-time buyers need to know.</p>\n<h2>What Is a Mortgage?</h2>\n<p>A mortgage is a loan used to purchase real estate. The property itself is collateral — if you stop making payments, the lender can foreclose. Most U.S. mortgages are <strong>amortizing loans</strong>, meaning each payment covers both interest and principal. Early payments are mostly interest; later payments mostly principal.</p>\n<div class="callout"><strong>Key Concept</strong>A 30-year fixed mortgage at 6.5% on a $400,000 home means about $2,528/month. Over 30 years, you pay roughly $510,000 total — about $110,000 in interest.</div>\n<h2>Fixed vs. Adjustable Rate</h2>\n<p><strong>Fixed-rate mortgages</strong> lock in your rate for the life of the loan (15 or 30 years). Your payment never changes — that predictability is why most Americans choose fixed rates.</p>\n<p><strong>Adjustable-rate mortgages (ARMs)</strong> offer a lower introductory rate for 5, 7, or 10 years, then adjust annually. They make sense if you plan to sell before the fixed period ends, but carry payment-increase risk.</p>\n<h2>What Determines Your Rate?</h2>\n<ul>\n<li><strong>Credit score:</strong> The biggest personal factor. Scores above 760 get the best rates.</li>\n<li><strong>Down payment:</strong> Larger down payments reduce lender risk and your rate. 20% down eliminates PMI.</li>\n<li><strong>Loan term:</strong> 15-year loans carry lower rates than 30-year loans.</li>\n<li><strong>Debt-to-income ratio (DTI):</strong> Total monthly debts shouldn\'t exceed ~43% of gross income.</li>\n<li><strong>Market conditions:</strong> Rates follow the 10-year Treasury yield.</li>\n</ul>\n<h2>The Application Process</h2>\n<ol>\n<li><strong>Pre-approval:</strong> Lender reviews income, assets, and credit before you start shopping.</li>\n<li><strong>Offer accepted:</strong> You formally apply for the mortgage.</li>\n<li><strong>Underwriting:</strong> Lender orders an appraisal; underwriter reviews your full file.</li>\n<li><strong>Closing:</strong> Sign documents, pay closing costs (2–5% of loan), get the keys.</li>\n</ol>\n<div class="key-takeaways"><h3>Key Takeaways</h3><ul>\n<li>Mortgages use the home as collateral and amortize over time</li>\n<li>Fixed rates offer certainty; ARMs offer lower initial rates with future risk</li>\n<li>Credit score, down payment, and DTI are the biggest rate factors</li>\n<li>Get pre-approved before shopping to know your real budget</li>\n<li>Budget 2–5% of the loan for closing costs</li>\n</ul></div>'
+  },
+  {
+    id: 1,
+    tag: 'Home Equity',
+    emoji: '💰',
+    bg: 'linear-gradient(135deg,#fef9ec,#fdefc8)',
+    title: 'Home Equity Options: What\'s Available to Homeowners?',
+    author: 'Michael Reeves',
+    date: 'March 10, 2025',
+    readTime: '7 min read',
+    summary: 'From home equity loans to lines of credit — here\'s how to think through which option fits your goals.',
+    content: '<p>As you pay down your mortgage and your home appreciates, you build equity — the difference between what your home is worth and what you owe. That equity is a real financial asset with several ways to access it.</p>\n<h2>What Is Home Equity?</h2>\n<p>Home equity = market value minus your mortgage balance. If your home is worth $500,000 and you owe $300,000, you have $200,000 in equity. Most lenders let you borrow against up to 80–85% of home value minus what you owe.</p>\n<h2>Home Equity Loan</h2>\n<p>A lump-sum loan at a fixed rate, repaid over 5–20 years. Best for one-time expenses with a known cost — like a specific renovation or major purchase. Your payment stays the same throughout.</p>\n<h2>HELOC (Home Equity Line of Credit)</h2>\n<p>Works like a credit card — draw from it as needed during a 10-year draw period, paying interest only on what you borrow. After the draw period, it converts to a repayment loan. HELOCs carry variable rates that move with the prime rate.</p>\n<div class="callout"><strong>Watch Out For</strong>Both options use your home as collateral. Missing payments risks foreclosure — the same as your primary mortgage. Never borrow more than you can confidently repay.</div>\n<h2>Cash-Out Mortgage</h2>\n<p>Replace your existing mortgage with a larger one and receive the difference in cash. Best when you can get a competitive rate and want to consolidate everything into a single payment.</p>\n<h2>How to Choose</h2>\n<ul>\n<li>Need a lump sum? Consider a home equity loan.</li>\n<li>Need ongoing access to funds? Consider a HELOC.</li>\n<li>Want one payment? Consider a cash-out mortgage.</li>\n<li>Planning to move soon? Factor in break-even time on closing costs.</li>\n</ul>\n<div class="key-takeaways"><h3>Key Takeaways</h3><ul>\n<li>Equity = home value minus mortgage balance</li>\n<li>Home equity loans give a lump sum at a fixed rate</li>\n<li>HELOCs offer flexible revolving credit at variable rates</li>\n<li>Cash-out mortgages replace your loan and return difference in cash</li>\n<li>All three use your home as collateral — borrow only what you can repay</li>\n</ul></div>'
+  },
+  {
+    id: 2,
+    tag: 'Mortgages',
+    emoji: '📊',
+    bg: 'linear-gradient(135deg,#fde8e8,#f9c5c5)',
+    title: 'How Your Credit Score Affects Your Mortgage Rate',
+    author: 'David Walsh',
+    date: 'March 5, 2025',
+    readTime: '6 min read',
+    summary: 'Even a 20-point difference in your credit score can cost — or save — you thousands. Here\'s what you need to know.',
+    content: '<p>When a lender quotes you a rate, they\'re pricing the risk of lending you money. Your credit score is the single most powerful indicator of that risk — and a few dozen points can mean tens of thousands of dollars over the life of a loan.</p>\n<h2>Why Scores Matter So Much</h2>\n<p>Mortgage rates are based on Fannie Mae/Freddie Mac pricing grids that assign specific adjustments by credit score tier and loan-to-value ratio. A 760+ borrower and a 680 borrower applying for the same loan can receive rates more than 1% apart.</p>\n<div class="callout"><strong>Real Numbers</strong>On a $350,000 30-year mortgage, the difference between 6.0% and 7.0% is about $210/month — and over $75,000 in total interest over the life of the loan.</div>\n<h2>Credit Score Tiers</h2>\n<ul>\n<li><strong>760+:</strong> Best available rates, minimal adjustments</li>\n<li><strong>720–759:</strong> Strong; minor pricing adjustments</li>\n<li><strong>680–719:</strong> Moderate premium; rate noticeably higher</li>\n<li><strong>640–679:</strong> Significant premium; some loan types unavailable</li>\n<li><strong>Below 640:</strong> Limited options; FHA may still be available</li>\n</ul>\n<h2>What Goes Into Your Score (FICO)</h2>\n<ul>\n<li><strong>Payment history (35%):</strong> Have you paid on time?</li>\n<li><strong>Amounts owed (30%):</strong> How much of your available credit are you using?</li>\n<li><strong>Length of history (15%):</strong> How long have accounts been open?</li>\n<li><strong>Credit mix (10%):</strong> Mix of cards, loans, etc.</li>\n<li><strong>New credit (10%):</strong> Recent applications or new accounts</li>\n</ul>\n<h2>How to Improve Before Applying</h2>\n<ol>\n<li>Pay down revolving balances — get utilization below 30% (ideally below 10%)</li>\n<li>Don\'t open new accounts in the 6 months before applying</li>\n<li>Check all 3 bureaus at annualcreditreport.com and dispute errors</li>\n<li>Don\'t close old accounts — it shortens your history and reduces available credit</li>\n</ol>\n<div class="key-takeaways"><h3>Key Takeaways</h3><ul>\n<li>Credit score is the biggest personal factor in your mortgage rate</li>\n<li>760+ typically qualifies for the best available rates</li>\n<li>A 60-point difference can cost $75,000+ over 30 years</li>\n<li>Pay down revolving debt for the fastest score boost</li>\n<li>Avoid new credit applications for 6 months before applying</li>\n</ul></div>'
+  },
+  {
+    id: 3,
+    tag: 'Insurance',
+    emoji: '🛡️',
+    bg: 'linear-gradient(135deg,#e8edf8,#c5d0f0)',
+    title: 'Homeowners Insurance: What It Covers and What It Doesn\'t',
+    author: 'Jessica Lin',
+    date: 'Feb 28, 2025',
+    readTime: '6 min read',
+    summary: 'Most homeowners are surprised by what their policy doesn\'t cover. Make sure you\'re not one of them.',
+    content: '<p>Homeowners insurance is required by virtually all mortgage lenders — and for good reason. A fire, theft, or liability lawsuit could cost hundreds of thousands of dollars. But most people don\'t fully understand their policy until they file a claim and find out they\'re not covered.</p>\n<h2>What Standard Coverage Includes (HO-3)</h2>\n<ul>\n<li><strong>Dwelling:</strong> Damage to your home\'s structure from fire, wind, hail, lightning, vandalism</li>\n<li><strong>Other structures:</strong> Fences, detached garages, sheds (typically 10% of dwelling limit)</li>\n<li><strong>Personal property:</strong> Furniture, electronics, clothing if damaged or stolen</li>\n<li><strong>Liability:</strong> Legal fees and settlements if someone is injured on your property</li>\n<li><strong>Additional living expenses:</strong> Hotel and living costs if your home is uninhabitable during repairs</li>\n</ul>\n<h2>What\'s NOT Covered (Common Surprises)</h2>\n<ul>\n<li><strong>Floods:</strong> Never covered by standard policies. Requires separate flood insurance (NFIP or private).</li>\n<li><strong>Earthquakes:</strong> Also excluded. Separate earthquake policies are available.</li>\n<li><strong>Wear and maintenance:</strong> Gradual deterioration, a leaking roof not repaired promptly — not covered.</li>\n<li><strong>Mold, rot, pests:</strong> Typically excluded unless from a covered peril.</li>\n<li><strong>Sewer/drain backup:</strong> Usually excluded without an add-on endorsement.</li>\n<li><strong>High-value items:</strong> Jewelry, art, collectibles have sublimits — may need separate scheduled coverage.</li>\n</ul>\n<div class="callout"><strong>Important</strong>Even outside designated flood zones, flooding can happen. Only 27% of flood claims come from high-risk areas. Flood insurance is worth considering regardless of your zone designation.</div>\n<h2>How Much Coverage Do You Need?</h2>\n<p>Set dwelling coverage at your home\'s <strong>rebuild cost</strong>, not its market value. Construction costs have risen sharply — many homeowners are significantly underinsured. Consider an inflation guard endorsement that automatically adjusts your limit annually.</p>\n<div class="key-takeaways"><h3>Key Takeaways</h3><ul>\n<li>Standard policies cover fire, wind, theft, liability, and additional living expenses</li>\n<li>Floods and earthquakes require separate policies</li>\n<li>Gradual wear and maintenance issues are not covered</li>\n<li>High-value items may need scheduled personal property coverage</li>\n<li>Set coverage at rebuild cost, not market value — review annually</li>\n</ul></div>'
+  },
+  {
+    id: 4,
+    tag: 'Taxes',
+    emoji: '📋',
+    bg: 'linear-gradient(135deg,#f3e8fa,#dfc5f5)',
+    title: 'Property Tax Deductions: Are You Leaving Money on the Table?',
+    author: 'Jessica Lin',
+    date: 'Feb 20, 2025',
+    readTime: '7 min read',
+    summary: 'A rundown of the homeowner tax deductions most people miss — and how to make sure you claim what you\'re owed.',
+    content: '<p>Owning a home comes with significant tax advantages — but surveys show many homeowners fail to claim everything they\'re entitled to. Here\'s a practical rundown of the key deductions available.</p>\n<h2>Mortgage Interest Deduction</h2>\n<p>If you itemize, you can deduct interest on a mortgage up to $750,000 used to buy, build, or substantially improve your primary or secondary residence. This is typically the largest deduction available to homeowners — especially in early years when most of your payment is interest.</p>\n<div class="callout"><strong>Note</strong>You can only claim this if your total itemized deductions exceed the standard deduction ($14,600 single / $29,200 married in 2024). Many homeowners with smaller mortgages do better with the standard deduction.</div>\n<h2>Property Tax Deduction (SALT)</h2>\n<p>State and local property taxes are deductible, but the total SALT deduction is capped at $10,000/year ($5,000 if married filing separately). Homeowners in high-tax states like NY, NJ, and CA are most affected by this cap.</p>\n<h2>Home Office Deduction</h2>\n<p>If you\'re self-employed and regularly use a dedicated part of your home exclusively for business, you can deduct a portion of mortgage interest, property taxes, utilities, and insurance proportional to the office\'s square footage. Note: Employees working from home generally cannot claim this.</p>\n<h2>Energy Efficiency Credits</h2>\n<p>The Inflation Reduction Act expanded credits through 2032. Qualifying improvements include energy-efficient windows/doors, heat pumps, insulation, home energy audits ($150 credit), and solar panels (30% tax credit).</p>\n<h2>Capital Gains Exclusion</h2>\n<p>When you sell your primary residence, you can exclude up to $250,000 ($500,000 married) of capital gains — if you\'ve lived there 2 of the past 5 years. One of the most generous tax breaks available to individuals.</p>\n<div class="key-takeaways"><h3>Key Takeaways</h3><ul>\n<li>Mortgage interest is deductible on loans up to $750,000 if you itemize</li>\n<li>Property taxes are deductible as SALT, capped at $10,000</li>\n<li>Self-employed homeowners may qualify for the home office deduction</li>\n<li>Energy upgrades qualify for significant federal credits through 2032</li>\n<li>Up to $500K of home sale gains excluded from tax if you\'ve lived there 2+ years</li>\n</ul></div>'
+  },
+  {
+    id: 5,
+    tag: 'Mortgages',
+    emoji: '📈',
+    bg: 'linear-gradient(135deg,#e8f4f2,#b2ddd7)',
+    title: 'How to Read the Rate Environment as a Homeowner',
+    author: 'David Walsh',
+    date: 'Feb 14, 2025',
+    readTime: '5 min read',
+    summary: 'Interest rates affect nearly every home finance decision. Here\'s how to interpret rate movements and what they mean for you.',
+    content: '<p>Interest rates don\'t just matter when you\'re buying — they affect home equity decisions, mortgage timing, and overall homeownership costs. Yet most people find rate news confusing. Here\'s how to make sense of it.</p>\n<h2>The Fed vs. Mortgage Rates</h2>\n<p>The Federal Reserve sets the federal funds rate, which directly affects short-term borrowing (credit cards, HELOCs, car loans). But <strong>30-year fixed mortgage rates follow the 10-year Treasury yield</strong>, not the Fed funds rate. That\'s why mortgage rates sometimes rise even after the Fed cuts rates — if investors expect inflation to stay elevated, the 10-year yield can rise regardless of Fed action.</p>\n<div class="callout"><strong>Rule of Thumb</strong>Mortgage rates typically run 1.5–2.5 percentage points above the 10-year Treasury yield. When the 10-year is at 4.3%, expect 30-year rates in the 5.8–6.8% range.</div>\n<h2>What Rate Changes Mean for You</h2>\n<p><strong>HELOCs:</strong> Variable rates tied to prime rate. When the Fed raises rates, HELOC rates rise quickly. When the Fed cuts, they fall — often with a delay.</p>\n<p><strong>Mortgage changes:</strong> Calculate the break-even point — how many months of savings to offset closing costs. If you plan to stay long enough to break even, the math may work in your favor.</p>\n<p><strong>Buying or selling:</strong> Higher rates reduce affordability and can cool prices. Lower rates stimulate buying and can raise prices. Neither is uniformly good or bad.</p>\n<h2>Signals Worth Watching</h2>\n<ul>\n<li><strong>10-year Treasury yield:</strong> Best leading indicator for mortgage rates</li>\n<li><strong>CPI (Consumer Price Index):</strong> High inflation keeps rates elevated</li>\n<li><strong>Fed statements and dot plot:</strong> Clues about future rate intentions</li>\n<li><strong>Mortgage Bankers Association weekly survey:</strong> Current rates for borrowers</li>\n</ul>\n<div class="key-takeaways"><h3>Key Takeaways</h3><ul>\n<li>Mortgage rates follow the 10-year Treasury, not the Fed funds rate</li>\n<li>HELOCs respond quickly to Fed moves</li>\n<li>Rate changes affect affordability for both buyers and sellers</li>\n<li>Watch the 10-year Treasury and CPI as leading indicators</li>\n<li>Base decisions on your personal situation, not on trying to time the market</li>\n</ul></div>'
+  },
+  {
+    id: 6,
+    tag: 'Mortgages',
+    emoji: '⚖️',
+    bg: 'linear-gradient(135deg,#e8f4f2,#c5e8e2)',
+    title: 'Fixed vs. Adjustable Rate: A Practical Comparison',
+    author: 'David Walsh',
+    date: 'Feb 7, 2025',
+    readTime: '6 min read',
+    summary: 'Not sure whether to lock in a fixed rate or go with an ARM? Here\'s how to think through the decision.',
+    content: '<p>The choice between a fixed-rate mortgage and an adjustable-rate mortgage (ARM) is one of the most important a homebuyer makes — yet many people make it without fully understanding the trade-offs.</p>\n<h2>Fixed-Rate Mortgages</h2>\n<p>Your rate and monthly payment are locked in for the entire loan life. If you take a 30-year fixed at 6.75%, you pay that rate for all 360 payments — regardless of market changes. You pay a slight premium for this certainty, but most homeowners find the predictability worth it.</p>\n<h2>Adjustable-Rate Mortgages (ARMs)</h2>\n<p>ARMs have an initial fixed period (5, 7, or 10 years) after which the rate adjusts annually based on a benchmark index (typically SOFR) plus a lender margin. ARMs come with caps limiting movement — common structures include 2/1/5 (2% initial, 1% per adjustment, 5% lifetime) or 5/2/5.</p>\n<div class="callout"><strong>Example</strong>A 7/1 ARM at 6.0% with 5/2/5 caps: fixed at 6.0% for 7 years. At first adjustment, could rise to 11%. Then up to 2%/year, but no more than 5% total lifetime increase. Plan for the worst case.</div>\n<h2>When Fixed Makes Sense</h2>\n<ul>\n<li>You plan to stay in the home 10+ years</li>\n<li>You value payment predictability</li>\n<li>Current rates are historically reasonable</li>\n<li>You have limited financial cushion for payment increases</li>\n</ul>\n<h2>When an ARM Might Make Sense</h2>\n<ul>\n<li>You have a clear plan to sell before the fixed period ends</li>\n<li>Current fixed rates are unusually high and you expect them to fall</li>\n<li>The initial rate savings are substantial and you have financial flexibility</li>\n</ul>\n<div class="key-takeaways"><h3>Key Takeaways</h3><ul>\n<li>Fixed rates provide certainty; ARMs offer lower initial rates with future variability</li>\n<li>Always understand your ARM\'s cap structure before committing</li>\n<li>Fixed is generally safer for long-term homeowners</li>\n<li>ARMs can make sense for buyers with a short planned horizon</li>\n<li>Never assume you will sell or move before the ARM adjusts — plans change</li>\n</ul></div>'
+  },
+  {
+    id: 7,
+    tag: 'Mortgages',
+    emoji: '📄',
+    bg: 'linear-gradient(135deg,#fef9ec,#fdefc8)',
+    title: 'What Documents Do You Need for a Mortgage Application?',
+    author: 'Michael Reeves',
+    date: 'Jan 30, 2025',
+    readTime: '5 min read',
+    summary: 'Get organized before you apply. Here\'s exactly what lenders will ask for.',
+    content: '<p>One of the most common reasons mortgage applications get delayed is missing or disorganized documentation. Getting ahead of the paperwork can speed up your closing significantly and reduce stress.</p>\n<h2>Income Documentation</h2>\n<ul>\n<li><strong>W-2 employees:</strong> Last 2 years of W-2s, last 2 years of tax returns, 30 days of pay stubs</li>\n<li><strong>Self-employed:</strong> Last 2 years of personal and business tax returns, year-to-date P&amp;L, business bank statements</li>\n<li><strong>Other income:</strong> Documentation for rental income, Social Security, pension, disability, or alimony — typically a 2-year history plus evidence of continuance</li>\n</ul>\n<h2>Asset Documentation</h2>\n<ul>\n<li>Last 2–3 months of bank statements (all pages, all accounts)</li>\n<li>Retirement account statements (401k, IRA)</li>\n<li>Investment account statements</li>\n<li>Gift letter if any down payment funds are a gift</li>\n</ul>\n<div class="callout"><strong>Important</strong>Large deposits in your bank statements need to be sourced and explained. If you\'ve recently received a bonus, inheritance, or proceeds from a sale, have documentation ready.</div>\n<h2>Employment Verification</h2>\n<ul>\n<li>Employer contact info — lenders typically call to verify</li>\n<li>If you recently started a new job: offer letter showing compensation and start date</li>\n<li>If self-employed: CPA letter or business license</li>\n</ul>\n<h2>Identity and Property</h2>\n<ul>\n<li>Government-issued photo ID</li>\n<li>Social Security number for credit authorization</li>\n<li>Signed purchase agreement for the property</li>\n<li>Homeowners insurance binder (required before closing)</li>\n<li>Title commitment from a title company</li>\n</ul>\n<div class="key-takeaways"><h3>Key Takeaways</h3><ul>\n<li>Gather 2 years of tax returns, W-2s, and 30 days of pay stubs early</li>\n<li>Collect 2–3 months of bank statements across all accounts</li>\n<li>Large deposits need documentation — be ready to explain them</li>\n<li>Self-employed borrowers face more paperwork — plan ahead</li>\n<li>Have your insurance binder and purchase agreement ready before closing</li>\n</ul></div>'
+  },
+  {
+    id: 8,
+    tag: 'Home Equity',
+    emoji: '🏧',
+    bg: 'linear-gradient(135deg,#e8f4f2,#c5e8e2)',
+    title: 'HELOC 101: How a Home Equity Line of Credit Works',
+    author: 'Michael Reeves',
+    date: 'Jan 22, 2025',
+    readTime: '6 min read',
+    summary: 'A HELOC can be a powerful financial tool — or a risk if you don\'t fully understand how it works.',
+    content: '<p>A home equity line of credit (HELOC) is one of the most flexible financial products available to homeowners — and one of the most misunderstood. Used wisely, it provides low-cost capital for home improvements or emergencies. Used carelessly, it puts your home at risk.</p>\n<h2>How a HELOC Works</h2>\n<p>A HELOC is a revolving credit line secured by your home equity. Borrow from it, repay it, and borrow again — like a credit card but at much lower rates. Most HELOCs have two phases:</p>\n<ul>\n<li><strong>Draw period (typically 10 years):</strong> Borrow up to your limit as needed. Minimum payments are usually interest-only, though you can pay principal too.</li>\n<li><strong>Repayment period (10–20 years):</strong> The line closes; your balance converts to a fully amortizing loan. Payments increase significantly — now covering both principal and interest.</li>\n</ul>\n<h2>Variable Interest Rates</h2>\n<p>Most HELOCs carry variable rates tied to the prime rate (which moves with the fed funds rate). When the Fed raises rates, your HELOC rate and minimum payment rise. When rates fall, your rate drops — usually with a slight lag.</p>\n<div class="callout"><strong>Planning Tip</strong>Calculate your payment if the rate rose by 2–3 percentage points. If you couldn\'t comfortably handle that, borrow less or consider a fixed-rate home equity loan instead.</div>\n<h2>How Much Can You Borrow?</h2>\n<p>Most lenders allow up to 80–85% of your home\'s value minus your mortgage balance (combined loan-to-value or CLTV). Example: Home worth $450K, mortgage $280K. 85% of $450K = $382.5K. Minus $280K = potential $102,500 HELOC limit.</p>\n<h2>Good Uses vs. Risky Uses</h2>\n<p><strong>Sound uses:</strong> Home renovations that add value, emergency fund backup, education costs.</p>\n<p><strong>Higher-risk uses:</strong> Vacations, everyday expenses, or volatile investments — especially if it means struggling to make payments.</p>\n<div class="key-takeaways"><h3>Key Takeaways</h3><ul>\n<li>A HELOC is a revolving credit line secured by your home equity</li>\n<li>Draw period (interest-only) is followed by repayment (principal + interest)</li>\n<li>Variable rates mean payments can rise significantly with interest rates</li>\n<li>Borrow up to 80–85% of home value minus your mortgage balance</li>\n<li>Best used for home improvements or genuine financial needs</li>\n</ul></div>'
+  },
+  {
+    id: 9,
+    tag: 'Home Equity',
+    emoji: '📉',
+    bg: 'linear-gradient(135deg,#fef9ec,#fdefc8)',
+    title: '7 Ways to Build Home Equity Faster',
+    author: 'Sara Thompson',
+    date: 'Jan 15, 2025',
+    readTime: '5 min read',
+    summary: 'Building equity isn\'t just about waiting — there are concrete steps you can take to accelerate it.',
+    content: '<p>Home equity is one of the most powerful wealth-building tools for American families. The faster you build it, the more financial flexibility you have — whether to access it, sell, or simply improve your net worth.</p>\n<h2>1. Make Extra Payments on Principal</h2>\n<p>Every extra dollar you pay reduces your principal — meaning less interest accrues and equity grows faster. Even one extra payment per year on a 30-year mortgage can shave years off your loan and save tens of thousands in interest.</p>\n<h2>2. Switch to Biweekly Payments</h2>\n<p>Paying half your monthly amount every two weeks results in 26 half-payments per year — equivalent to 13 full payments. That extra payment goes straight to principal, cutting years off your mortgage.</p>\n<h2>3. Make Targeted Home Improvements</h2>\n<p>Kitchen and bathroom upgrades, adding square footage, improving curb appeal, and finishing a basement typically return 60–80% of their cost in added home value.</p>\n<div class="callout"><strong>Data Point</strong>A minor kitchen remodel returns about 86% of costs in added home value — one of the highest-ROI improvements available to homeowners.</div>\n<h2>4. Choose a 15-Year Mortgage</h2>\n<p>15-year mortgages build equity far faster than 30-year loans because more of each payment goes to principal. Yes, payments are higher — but total interest paid is dramatically lower and equity grows roughly twice as fast.</p>\n<h2>5. Avoid Tapping Equity Unnecessarily</h2>\n<p>Every dollar you borrow against your home reduces your equity. Avoid cash-out transactions or HELOCs for non-essential purposes if your goal is equity growth.</p>\n<h2>6. Let the Market Work</h2>\n<p>National home values have historically appreciated 3–4% per year. Long-term homeownership in appreciating markets is a reliable — if slow — path to passive equity growth.</p>\n<h2>7. Cancel PMI as Soon as Possible</h2>\n<p>If you put down less than 20%, you\'re paying PMI that adds to costs without building equity. At 20% equity, request cancellation. At 22%, servicers are legally required to cancel automatically.</p>\n<div class="key-takeaways"><h3>Key Takeaways</h3><ul>\n<li>Extra mortgage payments directly accelerate equity growth</li>\n<li>Biweekly payments equal one extra full payment per year</li>\n<li>Targeted improvements can meaningfully increase appraised value</li>\n<li>15-year mortgages build equity far faster than 30-year loans</li>\n<li>Cancel PMI as soon as your equity reaches 20%</li>\n</ul></div>'
+  },
+  {
+    id: 10,
+    tag: 'Insurance',
+    emoji: '💡',
+    bg: 'linear-gradient(135deg,#f3e8fa,#dfc5f5)',
+    title: '5 Ways to Lower Your Homeowners Insurance Premium',
+    author: 'Jessica Lin',
+    date: 'Jan 8, 2025',
+    readTime: '5 min read',
+    summary: 'You may be paying more than you need to. Here\'s how to reduce your premium without sacrificing protection.',
+    content: '<p>Homeowners insurance premiums have risen significantly, driven by construction costs, extreme weather, and reinsurance market changes. But you\'re not powerless — here are legitimate ways to reduce what you pay without losing the coverage you need.</p>\n<h2>1. Raise Your Deductible</h2>\n<p>Raising your deductible from $1,000 to $2,500 or $5,000 can cut your annual premium by 10–30%. The key: make sure you\'d have the cash available to cover that deductible if you needed to file a claim.</p>\n<h2>2. Bundle Home and Auto Insurance</h2>\n<p>Most major insurers offer 5–25% discounts when you bundle homeowners and auto policies. Get a combined quote at renewal — savings can be substantial. Even if bundling isn\'t always cheapest, having one insurer for a major loss event (like storm damage to both home and car) has real practical value.</p>\n<h2>3. Install Safety and Security Features</h2>\n<p>Insurers reward risk reduction. Common discounts for:</p>\n<ul>\n<li>Monitored burglar and fire alarm systems</li>\n<li>Smoke and CO detectors on every floor</li>\n<li>Deadbolt locks on exterior doors</li>\n<li>Sprinkler systems</li>\n<li>Storm shutters or impact-resistant windows (hurricane areas)</li>\n</ul>\n<h2>4. Shop Every 2–3 Years</h2>\n<p>Loyalty doesn\'t always pay in insurance. Rates vary significantly between carriers, and the best rate 3 years ago may no longer be competitive. Get quotes from at least 3 carriers at renewal — ideally through an independent agent who can compare across companies.</p>\n<h2>5. Review and Right-Size Your Coverage</h2>\n<p>Review each endorsement annually with your agent. Remove what\'s irrelevant to your situation. But don\'t underinsure — the goal is right-sized coverage, not minimum coverage.</p>\n<div class="key-takeaways"><h3>Key Takeaways</h3><ul>\n<li>Raising your deductible can cut premiums 10–30% if you have the cash to cover it</li>\n<li>Bundling home and auto typically saves 5–25%</li>\n<li>Safety and security features earn meaningful discounts</li>\n<li>Shopping every 2–3 years is the simplest way to avoid overpaying</li>\n<li>Review endorsements annually — remove what\'s irrelevant, keep what matters</li>\n</ul></div>'
+  },
+  {
+    id: 11,
+    tag: 'Taxes',
+    emoji: '🏷️',
+    bg: 'linear-gradient(135deg,#e8edf8,#c5d0f0)',
+    title: 'Capital Gains Tax When You Sell Your Home: What to Know',
+    author: 'Jessica Lin',
+    date: 'Jan 2, 2025',
+    readTime: '6 min read',
+    summary: 'Selling your home could trigger a significant tax bill — or none at all. Here\'s what determines which applies to you.',
+    content: '<p>If your home has appreciated significantly, selling it could generate a large capital gain. Whether that gain is taxable depends on how long you\'ve lived there and how much profit you\'ve made.</p>\n<h2>The Primary Residence Exclusion</h2>\n<p>If your home has been your primary residence for at least 2 of the past 5 years, you can exclude:</p>\n<ul>\n<li><strong>$250,000</strong> of capital gain if you\'re a single filer</li>\n<li><strong>$500,000</strong> if you\'re married filing jointly</li>\n</ul>\n<p>This exclusion is available once every two years. For most homeowners, this means a completely tax-free home sale.</p>\n<div class="callout"><strong>Example</strong>You bought for $300,000 and sold for $700,000 — a $400,000 gain. Married filing jointly: entire gain excluded. Single: $250,000 excluded, you owe tax on the remaining $150,000.</div>\n<h2>Capital Gains Tax Rates</h2>\n<ul>\n<li><strong>0%</strong> — lower-income taxpayers (under ~$47K single / ~$94K married)</li>\n<li><strong>15%</strong> — most taxpayers</li>\n<li><strong>20%</strong> — high earners (above ~$518K single)</li>\n</ul>\n<p>Higher-income taxpayers may also owe the 3.8% Net Investment Income Tax (NIIT).</p>\n<h2>What Counts as Your Cost Basis</h2>\n<p>Your taxable gain = sale price minus adjusted cost basis. Basis includes:</p>\n<ul>\n<li>Original purchase price</li>\n<li>Closing costs when you bought (title, legal, recording fees)</li>\n<li>Capital improvements during ownership (kitchen remodel, addition, new roof)</li>\n<li>Selling costs (agent commissions, title fees, transfer taxes)</li>\n</ul>\n<p>Keeping good records of improvements is critical — they can significantly reduce your taxable gain.</p>\n<h2>Partial Exclusions</h2>\n<p>If you sell before the 2-year residency requirement due to a qualifying circumstance (job relocation, health issue, unforeseen event), you may qualify for a partial exclusion proportional to time lived there.</p>\n<div class="key-takeaways"><h3>Key Takeaways</h3><ul>\n<li>Up to $250K ($500K married) of home sale gains are tax-free with 2+ years residency</li>\n<li>Gains above the exclusion are taxed at 0%, 15%, or 20%</li>\n<li>Track all capital improvements — they increase your basis and reduce taxable gain</li>\n<li>Both purchase and sale closing costs reduce your taxable gain</li>\n<li>Partial exclusions apply if you sell early due to qualifying life events</li>\n</ul></div>'
+  },
+  {
+    id: 12,
+    tag: 'Buying & Selling',
+    emoji: '🔑',
+    bg: 'linear-gradient(135deg,#e8f4f2,#b2ddd7)',
+    title: 'The Complete Home Buying Guide for 2025',
+    author: 'Sara Thompson',
+    date: 'Dec 20, 2024',
+    readTime: '10 min read',
+    summary: 'Everything you need to know about buying a home in today\'s market — from saving for a down payment to closing day.',
+    content: '<p>Buying a home in today\'s market — with elevated rates and limited inventory in many areas — requires more preparation than ever. This guide walks you through every stage of the process.</p>\n<h2>Step 1: Get Your Finances in Order</h2>\n<p>Spend 3–6 months preparing before you start looking:</p>\n<ul>\n<li>Check all 3 credit reports and dispute any errors</li>\n<li>Pay down revolving debt to get credit utilization below 30%</li>\n<li>Avoid opening new credit accounts</li>\n<li>Build savings for down payment, closing costs, and reserves</li>\n<li>Gather 2 years of tax returns and document all income sources</li>\n</ul>\n<h2>Step 2: Determine Your Budget</h2>\n<p>Most lenders use a 28/36 rule: housing costs shouldn\'t exceed 28% of gross monthly income; total debts shouldn\'t exceed 36%. Don\'t forget property taxes (1–2% of value/year), insurance, HOA fees, and maintenance (budget 1% of value/year).</p>\n<div class="callout"><strong>Common Mistake</strong>Getting pre-approved for the maximum doesn\'t mean you should borrow the maximum. Many buyers are "house poor" because they borrowed their ceiling. The lender\'s number reflects ability to repay, not your personal comfort level.</div>\n<h2>Step 3: Get Pre-Approved</h2>\n<p>In today\'s competitive markets, a pre-approval letter is essential to make an offer. Apply with 2–3 lenders and compare total costs — not just rates. Multiple mortgage credit pulls within 45 days count as a single inquiry.</p>\n<h2>Step 4: Find an Agent and Start Shopping</h2>\n<p>A good buyer\'s agent brings market knowledge, negotiating experience, and listing access. When evaluating homes, look beyond aesthetics: neighborhood trends, condition of major systems (roof, HVAC, electrical, plumbing), and appreciation potential.</p>\n<h2>Step 5: Make an Offer</h2>\n<p>Your agent helps price the offer based on comparable sales. Key contingencies to protect yourself: financing (loan falls through), inspection (right to renegotiate after inspection), and appraisal (protection if home appraises below purchase price).</p>\n<h2>Step 6: Inspection and Appraisal</h2>\n<p>Hire an independent inspector — not one recommended by the seller\'s agent. A thorough inspection identifies structural issues, roof condition, HVAC, plumbing, and electrical concerns. Use findings to renegotiate price or request repairs.</p>\n<h2>Step 7: Close</h2>\n<p>Review your Closing Disclosure carefully before closing day — it itemizes all fees and should closely match your Loan Estimate. Pay closing costs (2–5% of loan), sign documents, get the keys.</p>\n<div class="key-takeaways"><h3>Key Takeaways</h3><ul>\n<li>Prepare finances 3–6 months before seriously looking</li>\n<li>Get pre-approved with 2–3 lenders and compare total costs</li>\n<li>Budget for taxes, insurance, maintenance, and HOA beyond the mortgage</li>\n<li>Don\'t waive inspection or appraisal contingencies without understanding the risk</li>\n<li>Review the Closing Disclosure against your Loan Estimate before closing day</li>\n</ul></div>'
+  },
+  {
+    id: 13,
+    tag: 'Buying & Selling',
+    emoji: '🏡',
+    bg: 'linear-gradient(135deg,#fde8e8,#f9c5c5)',
+    title: 'How to Sell Your Home for the Most Money',
+    author: 'Sara Thompson',
+    date: 'Dec 12, 2024',
+    readTime: '8 min read',
+    summary: 'Strategic preparation, smart pricing, and the right agent can mean tens of thousands of dollars more at closing.',
+    content: '<p>Selling a home isn\'t passive. The decisions you make about preparation, pricing, and marketing can be the difference between a fast sale at full price and a listing that sits and eventually sells for less than it should.</p>\n<h2>Start With a Realistic Market Assessment</h2>\n<p>Before anything else, understand what your home is actually worth. A comparative market analysis (CMA) from a local agent shows recent sales of similar homes. Look at: comparables sold in past 90 days, current active listings (your competition), and expired listings (often overpriced — a warning).</p>\n<h2>Make the Right Improvements</h2>\n<ul>\n<li><strong>High ROI:</strong> Fresh neutral paint, landscaping and curb appeal, updated hardware, refinished hardwood floors, deep cleaning</li>\n<li><strong>Fix deferred maintenance:</strong> Leaking faucets, sticky doors, cracked tile — these signal to buyers the home hasn\'t been cared for</li>\n<li><strong>Lower ROI:</strong> Full kitchen remodel, adding a pool — rarely recoup full cost at sale</li>\n</ul>\n<div class="callout"><strong>Staging Data</strong>Staged homes sell for 1–5% more than unstaged comparable homes and spend 33–50% less time on market. At minimum, declutter aggressively and depersonalize the space.</div>\n<h2>Price Strategically</h2>\n<p>Overpricing is the most common — and most costly — seller mistake. Homes that sit accumulate "days on market" data that signals to buyers something may be wrong. Price at or slightly below market value for maximum activity and competing offers. In strong markets, this often results in a higher final price than aggressive overpricing.</p>\n<h2>Choose the Right Agent and Marketing</h2>\n<p>Interview at least 3 agents. Ask specifically: How will you market this property? What\'s your sale-to-list ratio? A strong plan includes: professional photography (non-negotiable), video or virtual tour, MLS listing, targeted social media, and open houses.</p>\n<h2>Understand Your Net Proceeds</h2>\n<p>Calculate estimated net proceeds before you list. Account for: agent commissions (2.5–3% per agent), title and escrow fees, transfer taxes, seller concessions, and your mortgage payoff amount.</p>\n<div class="key-takeaways"><h3>Key Takeaways</h3><ul>\n<li>Price based on a current CMA — overpricing is the most costly mistake</li>\n<li>Focus on high-ROI cosmetic updates and fixing deferred maintenance</li>\n<li>Staged homes sell faster and for more money</li>\n<li>Professional photography is essential in today\'s market</li>\n<li>Calculate your net proceeds before listing — no surprises at closing</li>\n</ul></div>'
+  }
+];
+
+// ===== ROUTER =====
+function showPage(page) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  const el = document.getElementById('page-' + page);
+  if (el) {
+    el.classList.add('active');
+    window.scrollTo(0, 0);
+  }
+  if (page === 'guides') {
+    renderGuides(currentFilter || 'All');
+  }
+}
+
+function showArticle(id) {
+  const a = articles[id];
+  if (!a) return;
+  const container = document.getElementById('article-content');
+  container.innerHTML =
+    '<span class="article-page-tag">' + a.tag + '</span>' +
+    '<h1>' + a.title + '</h1>' +
+    '<div class="article-page-meta">' +
+      '<span>&#9997;&#65039; ' + a.author + '</span>' +
+      '<span>&#128197; ' + a.date + '</span>' +
+      '<span>&#9201; ' + a.readTime + '</span>' +
+    '</div>' +
+    '<div class="article-page-content">' + a.content + '</div>' +
+    '<div class="inline-optin">' +
+      '<h3>Get More Homeowner Insights</h3>' +
+      '<p>Join 120,000+ homeowners who get our free SMS tips on rates, equity, and home finance strategy.</p>' +
+      '<div class="inline-optin-form">' +
+        '<input type="tel" placeholder="Your mobile number">' +
+        '<button id="optin-btn-4" class="optin-btn-disabled" disabled>Subscribe Free</button>' +
+      '</div>' +
+      '<div class="optin-checkbox-wrap">' +
+        '<input type="checkbox" id="optin-chk-4">' +
+        '<label for="optin-chk-4">By checking this box, I agree to receive recurring automated marketing texts from HomeFinanceHub, a brand of Adsync Media. Msg &amp; data rates may apply. Reply STOP to cancel.</label>' +
+      '</div>' +
+    '</div>';
+
+  // Wire up the inline optin after injecting
+  var chk4 = document.getElementById('optin-chk-4');
+  var btn4 = document.getElementById('optin-btn-4');
+  if (chk4 && btn4) {
+    chk4.addEventListener('change', function() {
+      btn4.disabled = !this.checked;
+      btn4.classList.toggle('optin-btn-disabled', !this.checked);
+    });
+    btn4.addEventListener('click', function() {
+      var phone = this.closest('.inline-optin').querySelector('input[type="tel"]');
+      if (!phone || !phone.value.trim()) { if(phone) phone.focus(); return; }
+      this.textContent = 'Subscribed!';
+      this.disabled = true;
+      this.classList.remove('optin-btn-disabled');
+      this.style.background = '#0f2744';
+      phone.disabled = true;
+      if (chk4) chk4.disabled = true;
+    });
+  }
+
+  showPage('article');
+}
+
+function showGuidesFilter(category) {
+  currentFilter = category;
+  showPage('guides');
+}
+
+function renderGuides(filter) {
+  currentFilter = filter || 'All';
+  var grid = document.getElementById('guides-grid');
+  if (!grid) return;
+  var filtered = currentFilter === 'All' ? articles : articles.filter(function(a){ return a.tag === currentFilter; });
+  var html = '';
+  for (var i = 0; i < filtered.length; i++) {
+    var a = filtered[i];
+    html +=
+      '<div class="article-card" data-id="' + a.id + '">' +
+        '<div class="article-thumb" style="background:' + a.bg + '">' + a.emoji + '</div>' +
+        '<div class="article-body">' +
+          '<span class="article-tag">' + a.tag + '</span>' +
+          '<h3>' + a.title + '</h3>' +
+          '<p>' + a.summary + '</p>' +
+          '<div class="article-meta">&#128197; ' + a.readTime + ' <span class="read-more">Read Guide &#8594;</span></div>' +
+        '</div>' +
+      '</div>';
+  }
+  grid.innerHTML = html;
+
+  // Update filter buttons
+  document.querySelectorAll('.filter-btn').forEach(function(btn) {
+    var t = btn.textContent.trim();
+    btn.classList.toggle('active', t === currentFilter || (currentFilter === 'All' && t === 'All'));
+  });
+}
+
+function filterGuides(category, btn) {
+  currentFilter = category;
+  renderGuides(category);
+}
+
+// ===== CALCULATOR =====
+function calcSavings() {
+  var balanceEl = document.getElementById('calc-balance');
+  var rateEl = document.getElementById('calc-rate');
+  var newRateEl = document.getElementById('calc-newrate');
+  var termEl = document.getElementById('calc-term');
+  var resultEl = document.getElementById('calc-result');
+  var savingEl = document.getElementById('calc-saving');
+  var savingAnnualEl = document.getElementById('calc-saving-annual');
+
+  var balance = parseFloat(balanceEl.value);
+  var rateAnnual = parseFloat(rateEl.value);
+  var newRateAnnual = parseFloat(newRateEl.value);
+  var term = parseInt(termEl.value);
+
+  [balanceEl, rateEl, newRateEl].forEach(function(el){ el.style.borderColor = ''; });
+
+  if (!balance || balance <= 0) { balanceEl.style.borderColor='#f87171'; balanceEl.focus(); return; }
+  if (!rateAnnual || rateAnnual <= 0) { rateEl.style.borderColor='#f87171'; rateEl.focus(); return; }
+  if (!newRateAnnual || newRateAnnual <= 0) { newRateEl.style.borderColor='#f87171'; newRateEl.focus(); return; }
+
+  var rate = rateAnnual / 100 / 12;
+  var newRate = newRateAnnual / 100 / 12;
+  function pmt(r, n, pv) { return r === 0 ? pv/n : pv * r * Math.pow(1+r,n) / (Math.pow(1+r,n) - 1); }
+  var currentPmt = pmt(rate, term, balance);
+  var newPmt = pmt(newRate, term, balance);
+  var saving = currentPmt - newPmt;
+
+  if (saving <= 0) {
+    savingEl.textContent = 'No savings';
+    if (savingAnnualEl) savingAnnualEl.textContent = 'The new rate is not lower than your current rate.';
+  } else {
+    savingEl.textContent = '$' + Math.round(saving).toLocaleString() + '/mo';
+    if (savingAnnualEl) savingAnnualEl.textContent =
+      'That\'s ~$' + Math.round(saving * 12).toLocaleString() + ' per year · ~$' +
+      Math.round(saving * term).toLocaleString() + ' over the life of the loan';
+  }
+  resultEl.style.display = 'block';
+}
+
+function scrollToOptin() {
+  var el = document.getElementById('optin');
+  if (el) el.scrollIntoView({ behavior: 'smooth' });
+  else { showPage('home'); setTimeout(function(){ var e=document.getElementById('optin'); if(e) e.scrollIntoView({behavior:'smooth'}); }, 100); }
+}
+
+// ===== OPTIN =====
+function toggleOptinBtn(chkId, btnId) {
+  var chk = document.getElementById(chkId);
+  var btn = document.getElementById(btnId);
+  if (!chk || !btn) return;
+  btn.disabled = !chk.checked;
+  btn.classList.toggle('optin-btn-disabled', !chk.checked);
+}
+
+function submitOptin(btn) {
+  var form = btn.closest('.optin-inner') || btn.closest('.inline-optin');
+  if (!form) return;
+  var phone = form.querySelector('input[type="tel"]');
+  if (!phone || !phone.value.trim()) { if(phone) phone.focus(); return; }
+  btn.textContent = '\u2713 You\u2019re subscribed!';
+  btn.disabled = true;
+  btn.classList.remove('optin-btn-disabled');
+  btn.style.background = '#0f2744';
+  phone.disabled = true;
+  var chk = form.querySelector('input[type="checkbox"]');
+  if (chk) chk.disabled = true;
+}
+
+// ===== INIT =====
+var currentFilter = 'All';
+
+// Master click dispatcher — handles ALL interactions via data attributes
+// This avoids CSP issues with inline onclick handlers
+document.addEventListener('click', function(e) {
+
+  // Article card clicks (data-id)
+  var card = e.target.closest('[data-id]');
+  if (card && card.getAttribute('data-id') !== null) {
+    showArticle(parseInt(card.getAttribute('data-id'), 10));
+    return;
+  }
+
+  // Action clicks (data-action)
+  var el = e.target.closest('[data-action]');
+  if (!el) return;
+  var action = el.getAttribute('data-action');
+  if (!action) return;
+
+  e.preventDefault();
+
+  // Route the action
+  if (action === 'scrollToOptin()') {
+    scrollToOptin();
+  } else if (action === 'calcSavings()') {
+    calcSavings();
+  } else if (action.indexOf('showPage(') === 0) {
+    var page = action.replace("showPage('", '').replace("')", '');
+    showPage(page);
+  } else if (action.indexOf('showGuidesFilter(') === 0) {
+    var cat = action.replace("showGuidesFilter('", '').replace("')", '');
+    showGuidesFilter(cat);
+  } else if (action.indexOf('filterGuides(') === 0) {
+    // filterGuides('Category', this) — extract category
+    var cat = action.replace("filterGuides('", '').split("'")[0];
+    filterGuides(cat, el);
+  } else if (action.indexOf('submitOptin(') === 0) {
+    submitOptin(el);
+  } else if (action.indexOf('toggleOptinBtn(') === 0) {
+    // Extract both args: toggleOptinBtn('chk','btn')
+    var args = action.replace("toggleOptinBtn('", '').replace("')", '').split("','");
+    toggleOptinBtn(args[0], args[1]);
+  }
+});
+
+// Also handle checkboxes via change event (data-action on checkbox)
+document.addEventListener('change', function(e) {
+  var el = e.target;
+  if (el.tagName === 'INPUT' && el.type === 'checkbox' && el.getAttribute('data-action')) {
+    var action = el.getAttribute('data-action');
+    if (action.indexOf('toggleOptinBtn(') === 0) {
+      var args = action.replace("toggleOptinBtn('", '').replace("')", '').split("','");
+      toggleOptinBtn(args[0], args[1]);
+    }
+  }
+});
+
+// Populate guides grid immediately
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', function() { renderGuides('All'); });
+} else {
+  renderGuides('All');
+}
+</script>
+</body>
+</html>
