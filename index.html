@@ -1575,6 +1575,10 @@ document.addEventListener('click', function(e) {
   var action = el.getAttribute('data-action');
   if (!action) return;
 
+  if (el.tagName === 'INPUT' && el.type === 'checkbox' && action.indexOf('toggleOptinBtn(') === 0) {
+    return;
+  }
+
   e.preventDefault();
 
   // Route the action
