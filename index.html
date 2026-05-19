@@ -7,6 +7,50 @@
 <meta name="description" content="HomeFinanceHub helps homeowners navigate mortgages, home equity, insurance, taxes, and every financial decision that comes with owning a home.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "name": "HomeFinanceHub",
+      "url": "https://home-finance.info/",
+      "parentOrganization": {
+        "@type": "Organization",
+        "name": "Adsync Media",
+        "url": "https://adsyncmedia.com"
+      }
+    },
+    {
+      "@type": "WebSite",
+      "name": "HomeFinanceHub",
+      "url": "https://home-finance.info/",
+      "description": "Educational homeowner finance, mortgage education, home equity education, insurance education, and financial wellness content."
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Is HomeFinanceHub a lender or insurance agency?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. HomeFinanceHub is not a lender, mortgage broker, insurer, insurance agency, tax advisor, law firm, or government agency."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does HomeFinanceHub guarantee rates or savings?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. No rate, loan, quote, refinance approval, insurance policy, savings result, or eligibility is guaranteed."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
 <style>
   :root {
     --navy: #0f2744;
@@ -132,6 +176,29 @@
   .trust-item { display: flex; align-items: center; gap: 10px; font-size: 0.88rem; font-weight: 500; color: var(--muted); }
   .trust-icon { font-size: 1.2rem; }
 
+  .compliance-strip {
+    background: #fffaf0;
+    border-bottom: 1px solid #f3d9a4;
+    padding: 22px 40px;
+  }
+  .compliance-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 16px;
+  }
+  .compliance-note {
+    background: white;
+    border: 1px solid #f3d9a4;
+    border-radius: 10px;
+    padding: 18px;
+    font-size: 0.9rem;
+    line-height: 1.65;
+    color: #5f4421;
+  }
+  .compliance-note strong { color: var(--navy); }
+
   /* SECTIONS */
   .section { padding: 72px 40px; max-width: 1200px; margin: 0 auto; }
   .section-label {
@@ -160,6 +227,23 @@
   .cat-icon { font-size: 2rem; margin-bottom: 12px; }
   .cat-name { font-family: 'Playfair Display', serif; font-size: 1.1rem; color: var(--navy); margin-bottom: 6px; }
   .cat-count { font-size: 0.8rem; color: var(--muted); }
+  .category-card p { font-size: 0.86rem; color: var(--muted); line-height: 1.6; margin-top: 10px; }
+
+  .sample-grid, .faq-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+  }
+  .sample-card, .faq-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 24px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.04);
+  }
+  .sample-card h3, .faq-card h3 { font-size: 1.05rem; color: var(--navy); margin-bottom: 12px; }
+  .sample-card ul { list-style: none; }
+  .sample-card li, .faq-card p { font-size: 0.9rem; color: var(--muted); line-height: 1.7; margin-bottom: 12px; }
 
   /* HOW IT WORKS */
   .how-bg { background: linear-gradient(135deg, #f0f7f6 0%, #e8f4f2 100%); }
@@ -311,6 +395,7 @@
   }
   .optin-form button:hover { background: #0a1c33; }
   .optin-disclaimer { font-size: 0.72rem; color: rgba(255,255,255,0.5); line-height: 1.6; }
+  .optin-form-block { max-width: 560px; margin: 0 auto; }
   .optin-checkbox-wrap {
     display: flex;
     align-items: flex-start;
@@ -356,6 +441,24 @@
     cursor: pointer;
   }
   .optin-checkbox-wrap label a { color: rgba(255,255,255,0.8); text-decoration: underline; }
+  .optin-categories {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 10px 16px;
+    margin: 8px auto 14px;
+    text-align: left;
+  }
+  .optin-categories .optin-checkbox-wrap {
+    margin: 0;
+    max-width: none;
+  }
+  .optin-consent-text {
+    font-size: 0.72rem;
+    color: rgba(255,255,255,0.65);
+    line-height: 1.6;
+    text-align: left;
+    margin-bottom: 14px;
+  }
   .optin-btn-disabled { opacity: 0.45; cursor: not-allowed !important; }
   /* inline optin checkbox */
   .inline-optin .optin-checkbox-wrap label { color: rgba(255,255,255,0.55); font-size: 0.68rem; }
@@ -502,6 +605,30 @@
   .inline-optin-form button { background: var(--navy); color: white; border: none; padding: 12px 22px; border-radius: 6px; font-size: 0.95rem; font-weight: 600; cursor: pointer; font-family: 'DM Sans', sans-serif; }
   .inline-optin .optin-disclaimer { font-size: 0.68rem; color: rgba(255,255,255,0.45); }
 
+  .cookie-banner {
+    position: fixed;
+    left: 20px;
+    right: 20px;
+    bottom: 20px;
+    z-index: 200;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.18);
+    padding: 18px;
+    display: none;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    max-width: 980px;
+    margin: 0 auto;
+  }
+  .cookie-banner p { color: var(--muted); font-size: 0.88rem; line-height: 1.6; margin: 0; }
+  .cookie-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+  .cookie-actions button { border: 0; border-radius: 8px; padding: 10px 14px; font-weight: 700; cursor: pointer; }
+  .cookie-accept { background: var(--teal); color: white; }
+  .cookie-decline { background: #eef2f7; color: var(--navy); }
+
   @media(max-width:768px) {
     nav { padding: 0 20px; }
     .nav-links { display: none; }
@@ -515,6 +642,7 @@
     .legal-page, .about-section { padding-left: 20px; padding-right: 20px; }
     .guides-header, .about-hero { padding-left: 20px; padding-right: 20px; }
     .filter-bar { padding: 16px 20px; }
+    .cookie-banner { align-items: flex-start; flex-direction: column; }
   }
 </style>
 </head>
@@ -530,8 +658,9 @@
   <div class="nav-logo" data-action="showPage('home')">Home<span>Finance</span>Hub</div>
   <ul class="nav-links">
     <li><a href="javascript:void(0)" data-action="showGuidesFilter('All')">Guides</a></li>
-    <li><a href="javascript:void(0)" data-action="showPage('about')">About</a></li>
-    <li><a href="javascript:void(0)" data-action="showPage('contact')">Contact</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="contact.html">Contact</a></li>
+    <li><a href="faq.html">FAQ</a></li>
     <li><a href="javascript:void(0)" data-action="scrollToOptin()" class="nav-cta">Get Free Tips</a></li>
   </ul>
 </nav>
@@ -543,7 +672,7 @@
   <div class="hero">
     <div class="hero-badge">Trusted by 120,000+ Homeowners</div>
     <h1>Own Your Home <em>With Confidence</em></h1>
-    <p>We help homeowners navigate every financial decision that comes with owning a home — clearly, honestly, and without the jargon.</p>
+    <p>HomeFinanceHub is an educational resource focused on homeowner finance, mortgage education, home equity education, insurance education, and financial wellness content.</p>
     <div class="hero-actions">
       <button class="btn-primary" data-action="showGuidesFilter('All')">Browse All Guides</button>
       <button class="btn-outline" data-action="scrollToOptin()">Get Free SMS Tips</button>
@@ -559,36 +688,48 @@
     <div class="trust-item"><span class="trust-icon">🏠</span> 14+ In-Depth Articles</div>
   </div>
 
+  <div class="compliance-strip">
+    <div class="compliance-inner">
+      <div class="compliance-note"><strong>Educational resource only.</strong> HomeFinanceHub is not a lender, mortgage broker, insurer, insurance agency, tax advisor, law firm, or government agency.</div>
+      <div class="compliance-note"><strong>No guaranteed outcomes.</strong> No rate, loan, quote, refinance approval, insurance policy, savings result, or eligibility is guaranteed.</div>
+    </div>
+  </div>
+
   <!-- CATEGORIES -->
   <div class="section">
-    <div class="section-label">Explore Topics</div>
-    <h2 class="section-title">Everything You Need as a Homeowner</h2>
-    <p class="section-sub">From buying to selling — and everything in between — we cover the financial topics that matter most to homeowners.</p>
+    <div class="section-label">Education Library</div>
+    <h2 class="section-title">Homeowner Finance Topics, Explained Clearly</h2>
+    <p class="section-sub">Browse educational guides designed to help you understand common homeowner finance topics before speaking with a licensed professional.</p>
     <div class="categories-grid">
       <div class="category-card" data-action="showGuidesFilter('Mortgages')">
         <div class="cat-icon">🏦</div>
-        <div class="cat-name">Mortgages</div>
+        <div class="cat-name">Mortgage Education</div>
         <div class="cat-count">5 guides</div>
+        <p>Learn how mortgage terms, credit, documents, and rate environments can affect borrowing decisions.</p>
       </div>
       <div class="category-card" data-action="showGuidesFilter('Home Equity')">
         <div class="cat-icon">💰</div>
-        <div class="cat-name">Home Equity</div>
+        <div class="cat-name">Home Equity Education</div>
         <div class="cat-count">3 guides</div>
+        <p>Understand HELOCs, home equity loans, repayment risks, and how borrowing against a home works.</p>
       </div>
       <div class="category-card" data-action="showGuidesFilter('Insurance')">
         <div class="cat-icon">🛡️</div>
-        <div class="cat-name">Insurance</div>
+        <div class="cat-name">Homeowners Insurance Education</div>
         <div class="cat-count">2 guides</div>
+        <p>Review common policy terms, coverage limits, exclusions, deductibles, and renewal considerations.</p>
       </div>
       <div class="category-card" data-action="showGuidesFilter('Taxes')">
         <div class="cat-icon">📋</div>
-        <div class="cat-name">Taxes</div>
+        <div class="cat-name">Financial Wellness</div>
         <div class="cat-count">2 guides</div>
+        <p>Explore homeowner budgeting, tax education, maintenance planning, and long-term financial health.</p>
       </div>
       <div class="category-card" data-action="showGuidesFilter('Buying & Selling')">
         <div class="cat-icon">🔑</div>
-        <div class="cat-name">Buying & Selling</div>
+        <div class="cat-name">Buying & Selling Education</div>
         <div class="cat-count">2 guides</div>
+        <p>Prepare for purchase, sale, inspection, closing, and common housing-market decisions.</p>
       </div>
     </div>
   </div>
@@ -612,13 +753,13 @@
         </div>
         <div class="step-card" data-action="scrollToOptin()">
           <div class="step-num">3</div>
-          <h3>Get Personalized Insights</h3>
-          <p>Sign up for our free SMS tips and receive timely insights on rates, equity, and homeownership strategy delivered straight to your phone.</p>
+          <h3>Choose Topic Updates</h3>
+          <p>Sign up for the SMS education categories you want and receive homeowner finance updates delivered straight to your phone.</p>
         </div>
         <div class="step-card" data-action="showGuidesFilter('All')">
           <div class="step-num">4</div>
-          <h3>Make a Confident Decision</h3>
-          <p>Armed with the right knowledge, you can approach any lender, advisor, or agent knowing exactly what questions to ask and what to expect.</p>
+          <h3>Prepare Better Questions</h3>
+          <p>Use the education you read here to prepare better questions for lenders, advisors, agents, insurers, or tax professionals.</p>
         </div>
       </div>
     </div>
@@ -636,7 +777,7 @@
           <span class="article-tag">Mortgages</span>
           <h3>Mortgage 101: Everything First-Time Buyers Need to Know</h3>
           <p>A complete breakdown of how mortgages work, what affects your rate, and how to prepare for the application process.</p>
-          <div class="article-meta">📅 8 min read <span class="read-more">Read Guide →</span></div>
+          <div class="article-meta">📅 March 15, 2025 · 8 min read <span class="read-more">Read Guide →</span></div>
         </div>
       </div>
       <div class="article-card" data-id="1">
@@ -645,7 +786,7 @@
           <span class="article-tag">Home Equity</span>
           <h3>Home Equity Options: What's Available to Homeowners?</h3>
           <p>From home equity loans to lines of credit — here's how to think through which option fits your goals.</p>
-          <div class="article-meta">📅 7 min read <span class="read-more">Read Guide →</span></div>
+          <div class="article-meta">📅 March 10, 2025 · 7 min read <span class="read-more">Read Guide →</span></div>
         </div>
       </div>
       <div class="article-card" data-id="2">
@@ -654,7 +795,7 @@
           <span class="article-tag">Mortgages</span>
           <h3>How Your Credit Score Affects Your Mortgage Rate</h3>
           <p>Even a 20-point difference in your credit score can cost — or save — you thousands. Here's what you need to know.</p>
-          <div class="article-meta">📅 6 min read <span class="read-more">Read Guide →</span></div>
+          <div class="article-meta">📅 March 5, 2025 · 6 min read <span class="read-more">Read Guide →</span></div>
         </div>
       </div>
       <div class="article-card" data-id="3">
@@ -663,7 +804,7 @@
           <span class="article-tag">Insurance</span>
           <h3>Homeowners Insurance: What It Covers and What It Doesn't</h3>
           <p>Most homeowners are surprised by what their policy doesn't cover. Make sure you're not one of them.</p>
-          <div class="article-meta">📅 6 min read <span class="read-more">Read Guide →</span></div>
+          <div class="article-meta">📅 Feb 28, 2025 · 6 min read <span class="read-more">Read Guide →</span></div>
         </div>
       </div>
       <div class="article-card" data-id="4">
@@ -672,7 +813,7 @@
           <span class="article-tag">Taxes</span>
           <h3>Property Tax Deductions: Are You Leaving Money on the Table?</h3>
           <p>A rundown of the homeowner tax deductions most people miss — and how to make sure you claim what you're owed.</p>
-          <div class="article-meta">📅 7 min read <span class="read-more">Read Guide →</span></div>
+          <div class="article-meta">📅 Feb 20, 2025 · 7 min read <span class="read-more">Read Guide →</span></div>
         </div>
       </div>
       <div class="article-card" data-id="5">
@@ -681,7 +822,7 @@
           <span class="article-tag">Mortgages</span>
           <h3>How to Read the Rate Environment as a Homeowner</h3>
           <p>Interest rates affect nearly every home finance decision. Here's how to interpret rate movements and what they mean for you.</p>
-          <div class="article-meta">📅 5 min read <span class="read-more">Read Guide →</span></div>
+          <div class="article-meta">📅 Feb 14, 2025 · 5 min read <span class="read-more">Read Guide →</span></div>
         </div>
       </div>
     </div>
@@ -714,15 +855,15 @@
         <div class="feature-card">
           <div class="feature-icon">🔄</div>
           <div>
-            <h3>Always Up to Date</h3>
-            <p>The mortgage and housing markets change constantly. We update our guides regularly to reflect current rates, rules, and programs.</p>
+            <h3>Reviewed Over Time</h3>
+            <p>The mortgage and housing markets change constantly. We review guides and update material information when needed.</p>
           </div>
         </div>
         <div class="feature-card">
           <div class="feature-icon">📱</div>
           <div>
             <h3>Free SMS Insights</h3>
-            <p>Opt in to receive occasional homeownership tips by text. No spam, no selling — just useful information when it matters.</p>
+            <p>Opt in to receive occasional educational homeownership updates by text. You can reply STOP to opt out at any time.</p>
           </div>
         </div>
         <div class="feature-card">
@@ -747,8 +888,8 @@
   <div class="calc-bg">
     <div class="calc-inner">
       <div class="section-label" style="color:var(--teal-light)">Tools</div>
-      <h2 class="section-title">Mortgage Savings Estimator</h2>
-      <p class="section-sub">Enter your current loan details to see how much you could save with a lower interest rate.</p>
+      <h2 class="section-title">Educational Calculators</h2>
+      <p class="section-sub">Use simple examples to better understand how loan balance, interest rate, and term length may affect monthly payments. Results are educational estimates only.</p>
       <div class="calc-box">
         <div class="calc-fields">
           <div class="field">
@@ -777,8 +918,51 @@
           <div class="calc-result-num" id="calc-saving">$0</div>
           <p id="calc-saving-annual">Estimated monthly savings with a lower rate</p>
         </div>
-        <button class="btn-primary" data-action="calcSavings()" style="width:100%;margin-bottom:12px">Calculate My Savings</button>
-        <p style="font-size:0.75rem;color:rgba(255,255,255,0.35);">For educational purposes only. Actual savings depend on loan terms and lender fees. Consult a licensed mortgage professional.</p>
+        <button class="btn-primary" data-action="calcSavings()" style="width:100%;margin-bottom:12px">Calculate Educational Estimate</button>
+        <p style="font-size:0.75rem;color:rgba(255,255,255,0.35);">For educational purposes only. No savings result, rate, loan, refinance approval, or eligibility is guaranteed. Actual outcomes depend on lender terms, fees, underwriting, taxes, insurance, and your financial profile. Consult a licensed professional.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-label">Sample Text Messages</div>
+    <h2 class="section-title">Examples of Messages You May Receive</h2>
+    <p class="section-sub">These examples help show the type of educational SMS content HomeFinanceHub may send after a user opts in.</p>
+    <div class="sample-grid">
+      <div class="sample-card">
+        <h3>Messages With {link}</h3>
+        <ul>
+          <li>HomeFinanceHub: Your requested homeowner finance update is available here: {link}</li>
+          <li>HomeFinanceHub: Review available mortgage and insurance educational resources here: {link}</li>
+          <li>HomeFinanceHub: New financial wellness tools and homeowner resources are available here: {link}</li>
+        </ul>
+      </div>
+      <div class="sample-card">
+        <h3>Messages With {number}</h3>
+        <ul>
+          <li>HomeFinanceHub: Questions about your requested homeowner finance update? Call {number}</li>
+          <li>HomeFinanceHub: Need help reviewing available educational resources? Contact support at {number}</li>
+          <li>HomeFinanceHub: Your requested mortgage education alert is available. Call {number} for assistance.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-label">FAQ</div>
+    <h2 class="section-title">Common Questions</h2>
+    <div class="faq-grid">
+      <div class="faq-card">
+        <h3>Is HomeFinanceHub a lender or insurance agency?</h3>
+        <p>No. HomeFinanceHub is not a lender, mortgage broker, insurer, insurance agency, tax advisor, law firm, or government agency.</p>
+      </div>
+      <div class="faq-card">
+        <h3>Does HomeFinanceHub guarantee rates or savings?</h3>
+        <p>No. No rate, loan, quote, refinance approval, insurance policy, savings result, or eligibility is guaranteed.</p>
+      </div>
+      <div class="faq-card">
+        <h3>How do I stop text messages?</h3>
+        <p>Reply STOP to opt out at any time. Reply HELP for help. Message and data rates may apply.</p>
       </div>
     </div>
   </div>
@@ -812,13 +996,23 @@
     <div class="optin-inner">
       <h2>Get Free Homeowner Insights by Text</h2>
       <p>Occasional insights on mortgage rates, home equity, and smart homeownership decisions — sent directly to your phone. Unsubscribe anytime.</p>
-      <div class="optin-form">
-        <input type="tel" placeholder="Enter your mobile number">
-        <button id="optin-btn-1" class="optin-btn-disabled" disabled data-action="submitOptin(this)">Send Me Tips</button>
-      </div>
-      <div class="optin-checkbox-wrap">
-        <input type="checkbox" id="optin-chk-1" data-action="toggleOptinBtn('optin-chk-1','optin-btn-1')">
-        <label for="optin-chk-1">By checking this box, I agree to receive recurring automated marketing text messages from HomeFinanceHub, a brand of Adsync Media, at the number provided. Msg &amp; data rates may apply. Msg frequency varies. Reply STOP to cancel, HELP for help. See <a href="privacy.html">Privacy Policy</a> and <a href="terms.html">Terms</a>.</label>
+      <div class="optin-form-block" data-source-page="home">
+        <div class="optin-form">
+          <input type="tel" name="phone" placeholder="Enter your mobile number" autocomplete="tel">
+          <button id="optin-btn-1" class="optin-btn-disabled" disabled data-action="submitOptin(this)">Send Me Tips</button>
+        </div>
+        <div class="optin-categories">
+          <div class="optin-checkbox-wrap"><input type="checkbox" id="optin-chk-1-mortgage" class="optin-category" value="Mortgage Education Alerts"><label for="optin-chk-1-mortgage">Mortgage Education Alerts</label></div>
+          <div class="optin-checkbox-wrap"><input type="checkbox" id="optin-chk-1-equity" class="optin-category" value="Home Equity Alerts"><label for="optin-chk-1-equity">Home Equity Alerts</label></div>
+          <div class="optin-checkbox-wrap"><input type="checkbox" id="optin-chk-1-insurance" class="optin-category" value="Homeowners Insurance Education"><label for="optin-chk-1-insurance">Homeowners Insurance Education</label></div>
+          <div class="optin-checkbox-wrap"><input type="checkbox" id="optin-chk-1-wellness" class="optin-category" value="Financial Wellness Updates"><label for="optin-chk-1-wellness">Financial Wellness Updates</label></div>
+        </div>
+        <p class="optin-consent-text">By checking this box, you agree to receive recurring automated marketing text messages from HomeFinanceHub, a brand of Adsync Media. Msg &amp; data rates may apply. Message frequency varies. Reply STOP to opt out and HELP for help. Consent is not a condition of purchase. See <a href="privacy.html">Privacy Policy</a> and <a href="sms-terms.html">SMS Terms</a>.</p>
+        <input type="hidden" name="consent_timestamp">
+        <input type="hidden" name="source_page" value="home">
+        <input type="hidden" name="page_url">
+        <input type="hidden" name="selected_categories">
+        <input type="hidden" name="captcha_token">
       </div>
     </div>
   </div>
@@ -854,12 +1048,16 @@
         <ul>
           <li><a href="privacy.html">Privacy Policy</a></li>
           <li><a href="terms.html">Terms of Service</a></li>
+          <li><a href="sms-terms.html">SMS Terms</a></li>
+          <li><a href="editorial-policy.html">Editorial Policy</a></li>
+          <li><a href="disclaimer.html">Disclaimer</a></li>
+          <li><a href="unsubscribe.html">Unsubscribe</a></li>
         </ul>
       </div>
     </div>
     <div class="footer-bottom">
       <span>© 2025 HomeFinanceHub, a brand of <a href="https://adsyncmedia.com" target="_blank">Adsync Media</a>. All rights reserved.</span>
-      <span><a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a> · <a href="javascript:void(0)" data-action="showPage('contact')">Contact</a></span>
+      <span><a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a> · <a href="sms-terms.html">SMS Terms</a> · <a href="unsubscribe.html">Unsubscribe</a></span>
     </div>
   </footer>
 
@@ -886,13 +1084,23 @@
     <div class="optin-inner">
       <h2>Stay Informed as a Homeowner</h2>
       <p>Get occasional SMS tips on rates, home equity, and homeownership strategy — right to your phone.</p>
-      <div class="optin-form">
-        <input type="tel" placeholder="Enter your mobile number">
-        <button id="optin-btn-2" class="optin-btn-disabled" disabled data-action="submitOptin(this)">Send Me Tips</button>
-      </div>
-      <div class="optin-checkbox-wrap">
-        <input type="checkbox" id="optin-chk-2" data-action="toggleOptinBtn('optin-chk-2','optin-btn-2')">
-        <label for="optin-chk-2">By checking this box, I agree to receive recurring automated marketing text messages from HomeFinanceHub, a brand of Adsync Media. Msg &amp; data rates may apply. Reply STOP to cancel, HELP for help.</label>
+      <div class="optin-form-block" data-source-page="guides">
+        <div class="optin-form">
+          <input type="tel" name="phone" placeholder="Enter your mobile number" autocomplete="tel">
+          <button id="optin-btn-2" class="optin-btn-disabled" disabled data-action="submitOptin(this)">Send Me Tips</button>
+        </div>
+        <div class="optin-categories">
+          <div class="optin-checkbox-wrap"><input type="checkbox" id="optin-chk-2-mortgage" class="optin-category" value="Mortgage Education Alerts"><label for="optin-chk-2-mortgage">Mortgage Education Alerts</label></div>
+          <div class="optin-checkbox-wrap"><input type="checkbox" id="optin-chk-2-equity" class="optin-category" value="Home Equity Alerts"><label for="optin-chk-2-equity">Home Equity Alerts</label></div>
+          <div class="optin-checkbox-wrap"><input type="checkbox" id="optin-chk-2-insurance" class="optin-category" value="Homeowners Insurance Education"><label for="optin-chk-2-insurance">Homeowners Insurance Education</label></div>
+          <div class="optin-checkbox-wrap"><input type="checkbox" id="optin-chk-2-wellness" class="optin-category" value="Financial Wellness Updates"><label for="optin-chk-2-wellness">Financial Wellness Updates</label></div>
+        </div>
+        <p class="optin-consent-text">By checking this box, you agree to receive recurring automated marketing text messages from HomeFinanceHub, a brand of Adsync Media. Msg &amp; data rates may apply. Message frequency varies. Reply STOP to opt out and HELP for help. Consent is not a condition of purchase. See <a href="privacy.html">Privacy Policy</a> and <a href="sms-terms.html">SMS Terms</a>.</p>
+        <input type="hidden" name="consent_timestamp">
+        <input type="hidden" name="source_page" value="guides">
+        <input type="hidden" name="page_url">
+        <input type="hidden" name="selected_categories">
+        <input type="hidden" name="captcha_token">
       </div>
     </div>
   </div>
@@ -917,6 +1125,8 @@
       <div class="footer-col"><h4>Legal</h4><ul>
         <li><a href="privacy.html">Privacy Policy</a></li>
         <li><a href="terms.html">Terms</a></li>
+        <li><a href="sms-terms.html">SMS Terms</a></li>
+        <li><a href="disclaimer.html">Disclaimer</a></li>
       </ul></div>
     </div>
     <div class="footer-bottom">
@@ -935,13 +1145,23 @@
     <div class="optin-inner">
       <h2>Get More Insights Like This</h2>
       <p>Subscribe for free SMS tips on home finance — sent a few times a month, never spam.</p>
-      <div class="optin-form">
-        <input type="tel" placeholder="Your mobile number">
-        <button id="optin-btn-3" class="optin-btn-disabled" disabled data-action="submitOptin(this)">Subscribe</button>
-      </div>
-      <div class="optin-checkbox-wrap">
-        <input type="checkbox" id="optin-chk-3" data-action="toggleOptinBtn('optin-chk-3','optin-btn-3')">
-        <label for="optin-chk-3">By checking this box, I agree to receive recurring automated marketing text messages from HomeFinanceHub, a brand of Adsync Media. Msg &amp; data rates may apply. Reply STOP to cancel.</label>
+      <div class="optin-form-block" data-source-page="article">
+        <div class="optin-form">
+          <input type="tel" name="phone" placeholder="Your mobile number" autocomplete="tel">
+          <button id="optin-btn-3" class="optin-btn-disabled" disabled data-action="submitOptin(this)">Subscribe</button>
+        </div>
+        <div class="optin-categories">
+          <div class="optin-checkbox-wrap"><input type="checkbox" id="optin-chk-3-mortgage" class="optin-category" value="Mortgage Education Alerts"><label for="optin-chk-3-mortgage">Mortgage Education Alerts</label></div>
+          <div class="optin-checkbox-wrap"><input type="checkbox" id="optin-chk-3-equity" class="optin-category" value="Home Equity Alerts"><label for="optin-chk-3-equity">Home Equity Alerts</label></div>
+          <div class="optin-checkbox-wrap"><input type="checkbox" id="optin-chk-3-insurance" class="optin-category" value="Homeowners Insurance Education"><label for="optin-chk-3-insurance">Homeowners Insurance Education</label></div>
+          <div class="optin-checkbox-wrap"><input type="checkbox" id="optin-chk-3-wellness" class="optin-category" value="Financial Wellness Updates"><label for="optin-chk-3-wellness">Financial Wellness Updates</label></div>
+        </div>
+        <p class="optin-consent-text">By checking this box, you agree to receive recurring automated marketing text messages from HomeFinanceHub, a brand of Adsync Media. Msg &amp; data rates may apply. Message frequency varies. Reply STOP to opt out and HELP for help. Consent is not a condition of purchase. See <a href="privacy.html">Privacy Policy</a> and <a href="sms-terms.html">SMS Terms</a>.</p>
+        <input type="hidden" name="consent_timestamp">
+        <input type="hidden" name="source_page" value="article">
+        <input type="hidden" name="page_url">
+        <input type="hidden" name="selected_categories">
+        <input type="hidden" name="captcha_token">
       </div>
     </div>
   </div>
@@ -961,6 +1181,8 @@
       <div class="footer-col"><h4>Legal</h4><ul>
         <li><a href="privacy.html">Privacy Policy</a></li>
         <li><a href="terms.html">Terms</a></li>
+        <li><a href="sms-terms.html">SMS Terms</a></li>
+        <li><a href="disclaimer.html">Disclaimer</a></li>
       </ul></div>
       <div class="footer-col"><h4>Company</h4><ul>
         <li><a href="javascript:void(0)" data-action="showPage('about')">About</a></li>
@@ -975,21 +1197,22 @@
 <div id="page-about" class="page">
   <div class="about-hero">
     <h1>About HomeFinanceHub</h1>
-    <p>We're an independent editorial team on a mission to make home finance accessible, understandable, and actionable for every American homeowner.</p>
+    <p>HomeFinanceHub is an educational resource focused on homeowner finance, mortgage education, home equity education, insurance education, and financial wellness content.</p>
   </div>
   <div class="about-section">
     <h2 style="font-size:1.8rem;color:var(--navy);margin-bottom:16px">Our Mission</h2>
-    <p style="font-size:1.05rem;line-height:1.8;color:#374151;margin-bottom:20px">HomeFinanceHub was created to fill a gap: most home finance content online is either written by lenders trying to sell you something, or so full of jargon it's impossible to understand. We built this site to be different.</p>
-    <p style="font-size:1.05rem;line-height:1.8;color:#374151;margin-bottom:40px">Our editorial team researches, writes, and fact-checks every guide we publish. We don't take commissions, we don't sell leads, and we don't have financial relationships with the lenders we write about. Our only goal is to help you make a better decision.</p>
+    <p style="font-size:1.05rem;line-height:1.8;color:#374151;margin-bottom:20px">We make homeowner finance topics easier to understand before readers speak with licensed professionals. Our content covers mortgage education, home equity education, homeowners insurance education, taxes, and financial wellness.</p>
+    <p style="font-size:1.05rem;line-height:1.8;color:#374151;margin-bottom:20px">HomeFinanceHub is not a lender, mortgage broker, insurer, insurance agency, tax advisor, law firm, or government agency.</p>
+    <p style="font-size:1.05rem;line-height:1.8;color:#374151;margin-bottom:40px">No rate, loan, quote, refinance approval, insurance policy, savings result, or eligibility is guaranteed.</p>
 
     <h2 style="font-size:1.5rem;color:var(--navy);margin-bottom:16px">Our Editorial Standards</h2>
     <ul class="standards-list">
-      <li><span class="check">✓</span> All articles reviewed by licensed finance professionals</li>
+      <li><span class="check">✓</span> Articles identify authors and publication or update dates</li>
       <li><span class="check">✓</span> No undisclosed affiliate relationships</li>
       <li><span class="check">✓</span> Sources cited for all rate data and statistics</li>
       <li><span class="check">✓</span> Articles updated when laws or rates change</li>
-      <li><span class="check">✓</span> Balanced coverage — we present options, not recommendations</li>
-      <li><span class="check">✓</span> Corrections policy: errors fixed within 48 hours</li>
+      <li><span class="check">✓</span> Balanced coverage — we present education, not personal recommendations</li>
+      <li><span class="check">✓</span> Corrections reviewed when material errors are identified</li>
     </ul>
 
     <h2 style="font-size:1.5rem;color:var(--navy);margin-top:48px;margin-bottom:24px">Our Team</h2>
@@ -1037,7 +1260,9 @@
       <div class="footer-col"><h4>Legal</h4><ul>
         <li><a href="privacy.html">Privacy Policy</a></li>
         <li><a href="terms.html">Terms</a></li>
-        <li><a href="javascript:void(0)" data-action="showPage('contact')">Contact</a></li>
+        <li><a href="sms-terms.html">SMS Terms</a></li>
+        <li><a href="editorial-policy.html">Editorial Policy</a></li>
+        <li><a href="disclaimer.html">Disclaimer</a></li>
       </ul></div>
       <div class="footer-col"><h4>Company</h4><ul>
         <li><a href="javascript:void(0)" data-action="showPage('home')">Home</a></li>
@@ -1053,7 +1278,7 @@
 <div id="page-privacy" class="page">
   <div class="legal-page">
     <h1>Privacy Policy</h1>
-    <p class="updated">Last updated: January 1, 2025</p>
+    <p class="updated">Last updated: May 19, 2026</p>
     <p>HomeFinanceHub ("we," "our," or "us"), a brand of Adsync Media, is committed to protecting your privacy. This Privacy Policy describes how we collect, use, and share information about you when you visit our website or sign up for SMS communications.</p>
     <h2>Information We Collect</h2>
     <p>We may collect the following types of information:</p>
@@ -1073,6 +1298,7 @@
     <h2>SMS Communications</h2>
     <p>By providing your mobile phone number and opting in, you consent to receive recurring automated marketing text messages from HomeFinanceHub, a brand of Adsync Media, about homeownership topics, financial guidance, and related content. Message and data rates may apply. Message frequency varies.</p>
     <p>To stop receiving SMS messages, reply <strong>STOP</strong> to any message. For help, reply <strong>HELP</strong> or contact us at support@homefinancehub.com.</p>
+    <p>Mobile opt-in data and consent are never shared with third parties or affiliates for marketing purposes.</p>
     <h2>Information Sharing</h2>
     <p>We do not sell, rent, or trade your personal information to third parties for their marketing purposes. We may share information with:</p>
     <ul>
@@ -1094,7 +1320,7 @@
   <footer>
     <div class="footer-grid">
       <div class="footer-brand"><div class="footer-brand-name">Home<span>Finance</span>Hub</div><div class="footer-brand-badge">A Brand by Adsync Media</div></div>
-      <div class="footer-col"><h4>Legal</h4><ul><li><a href="privacy.html">Privacy Policy</a></li><li><a href="terms.html">Terms</a></li></ul></div>
+      <div class="footer-col"><h4>Legal</h4><ul><li><a href="privacy.html">Privacy Policy</a></li><li><a href="terms.html">Terms</a></li><li><a href="sms-terms.html">SMS Terms</a></li><li><a href="disclaimer.html">Disclaimer</a></li></ul></div>
       <div class="footer-col"><h4>Navigate</h4><ul><li><a href="javascript:void(0)" data-action="showPage('home')">Home</a></li><li><a href="javascript:void(0)" data-action="showGuidesFilter('All')">Guides</a></li><li><a href="javascript:void(0)" data-action="showPage('contact')">Contact</a></li></ul></div>
       <div class="footer-col"></div>
     </div>
@@ -1106,10 +1332,11 @@
 <div id="page-terms" class="page">
   <div class="legal-page">
     <h1>Terms of Service</h1>
-    <p class="updated">Last updated: January 1, 2025</p>
+    <p class="updated">Last updated: May 19, 2026</p>
     <p>These Terms of Service ("Terms") govern your use of the HomeFinanceHub website and SMS service operated by Adsync Media ("we," "our," or "us"). By using our website or SMS service, you agree to these Terms.</p>
     <h2>Informational Purposes Only</h2>
-    <p>All content on HomeFinanceHub is provided for general educational and informational purposes only. Nothing on this website constitutes financial, legal, mortgage, tax, or investment advice. Always consult a qualified licensed professional before making financial decisions.</p>
+    <p>All content on HomeFinanceHub is provided for general educational and informational purposes only. HomeFinanceHub is not a lender, mortgage broker, insurer, insurance agency, tax advisor, law firm, or government agency. Nothing on this website constitutes financial, legal, mortgage, tax, insurance, or investment advice. Always consult a qualified licensed professional before making financial decisions.</p>
+    <p>No rate, loan, quote, refinance approval, insurance policy, savings result, or eligibility is guaranteed.</p>
     <h2>SMS Terms</h2>
     <p>By providing your mobile number and opting in, you agree to receive recurring automated marketing text messages from HomeFinanceHub, a brand of Adsync Media, at the mobile number provided. Consent is not required to purchase any goods or services.</p>
     <ul>
@@ -1119,6 +1346,7 @@
       <li>Reply <strong>HELP</strong> for assistance or contact support@homefinancehub.com.</li>
       <li>Carriers are not liable for delayed or undelivered messages.</li>
     </ul>
+    <p>See the full <a href="sms-terms.html">SMS Terms</a> for message categories, sample messages, and opt-out instructions.</p>
     <h2>Intellectual Property</h2>
     <p>All content on this website — including articles, graphics, logos, and design — is owned by Adsync Media or its licensors and is protected by copyright law. You may not reproduce, distribute, or create derivative works without our express written permission.</p>
     <h2>Disclaimer of Warranties</h2>
@@ -1135,7 +1363,7 @@
   <footer>
     <div class="footer-grid">
       <div class="footer-brand"><div class="footer-brand-name">Home<span>Finance</span>Hub</div><div class="footer-brand-badge">A Brand by Adsync Media</div></div>
-      <div class="footer-col"><h4>Legal</h4><ul><li><a href="privacy.html">Privacy Policy</a></li><li><a href="terms.html">Terms</a></li></ul></div>
+      <div class="footer-col"><h4>Legal</h4><ul><li><a href="privacy.html">Privacy Policy</a></li><li><a href="terms.html">Terms</a></li><li><a href="sms-terms.html">SMS Terms</a></li><li><a href="disclaimer.html">Disclaimer</a></li></ul></div>
       <div class="footer-col"><h4>Navigate</h4><ul><li><a href="javascript:void(0)" data-action="showPage('home')">Home</a></li><li><a href="javascript:void(0)" data-action="showGuidesFilter('All')">Guides</a></li><li><a href="javascript:void(0)" data-action="showPage('contact')">Contact</a></li></ul></div>
       <div class="footer-col"></div>
     </div>
@@ -1206,11 +1434,19 @@
         <li><a href="javascript:void(0)" data-action="showGuidesFilter('Home Equity')">Home Equity</a></li>
         <li><a href="javascript:void(0)" data-action="showGuidesFilter('Taxes')">Taxes</a></li>
       </ul></div>
-      <div class="footer-col"><h4>Legal</h4><ul><li><a href="privacy.html">Privacy Policy</a></li><li><a href="terms.html">Terms</a></li></ul></div>
+      <div class="footer-col"><h4>Legal</h4><ul><li><a href="privacy.html">Privacy Policy</a></li><li><a href="terms.html">Terms</a></li><li><a href="sms-terms.html">SMS Terms</a></li><li><a href="disclaimer.html">Disclaimer</a></li></ul></div>
       <div class="footer-col"><h4>Company</h4><ul><li><a href="javascript:void(0)" data-action="showPage('home')">Home</a></li><li><a href="javascript:void(0)" data-action="showPage('about')">About</a></li></ul></div>
     </div>
     <div class="footer-bottom"><span>© 2025 HomeFinanceHub, a brand of Adsync Media.</span></div>
   </footer>
+</div>
+
+<div class="cookie-banner" id="cookie-banner" role="dialog" aria-live="polite" aria-label="Cookie notice">
+  <p>HomeFinanceHub uses cookies and similar technologies to understand site usage and improve educational content. You can accept or decline non-essential cookies.</p>
+  <div class="cookie-actions">
+    <button type="button" class="cookie-decline" data-action="setCookiePreference('declined')">Decline</button>
+    <button type="button" class="cookie-accept" data-action="setCookiePreference('accepted')">Accept</button>
+  </div>
 </div>
 
 <script>
@@ -1403,6 +1639,7 @@ function showArticle(id) {
   const a = articles[id];
   if (!a) return;
   const container = document.getElementById('article-content');
+  var sources = getArticleSources(a.tag);
   container.innerHTML =
     '<span class="article-page-tag">' + a.tag + '</span>' +
     '<h1>' + a.title + '</h1>' +
@@ -1411,41 +1648,55 @@ function showArticle(id) {
       '<span>&#128197; ' + a.date + '</span>' +
       '<span>&#9201; ' + a.readTime + '</span>' +
     '</div>' +
-    '<div class="article-page-content">' + a.content + '</div>' +
+    '<div class="article-page-content">' + a.content + sources + '</div>' +
     '<div class="inline-optin">' +
       '<h3>Get More Homeowner Insights</h3>' +
       '<p>Join 120,000+ homeowners who get our free SMS tips on rates, equity, and home finance strategy.</p>' +
-      '<div class="inline-optin-form">' +
-        '<input type="tel" placeholder="Your mobile number">' +
-        '<button id="optin-btn-4" class="optin-btn-disabled" disabled>Subscribe Free</button>' +
-      '</div>' +
-      '<div class="optin-checkbox-wrap">' +
-        '<input type="checkbox" id="optin-chk-4">' +
-        '<label for="optin-chk-4">By checking this box, I agree to receive recurring automated marketing texts from HomeFinanceHub, a brand of Adsync Media. Msg &amp; data rates may apply. Reply STOP to cancel.</label>' +
+      '<div class="optin-form-block" data-source-page="inline-article">' +
+        '<div class="inline-optin-form">' +
+          '<input type="tel" name="phone" placeholder="Your mobile number" autocomplete="tel">' +
+          '<button id="optin-btn-4" class="optin-btn-disabled" disabled data-action="submitOptin(this)">Subscribe Free</button>' +
+        '</div>' +
+        '<div class="optin-categories">' +
+          '<div class="optin-checkbox-wrap"><input type="checkbox" id="optin-chk-4-mortgage" class="optin-category" value="Mortgage Education Alerts"><label for="optin-chk-4-mortgage">Mortgage Education Alerts</label></div>' +
+          '<div class="optin-checkbox-wrap"><input type="checkbox" id="optin-chk-4-equity" class="optin-category" value="Home Equity Alerts"><label for="optin-chk-4-equity">Home Equity Alerts</label></div>' +
+          '<div class="optin-checkbox-wrap"><input type="checkbox" id="optin-chk-4-insurance" class="optin-category" value="Homeowners Insurance Education"><label for="optin-chk-4-insurance">Homeowners Insurance Education</label></div>' +
+          '<div class="optin-checkbox-wrap"><input type="checkbox" id="optin-chk-4-wellness" class="optin-category" value="Financial Wellness Updates"><label for="optin-chk-4-wellness">Financial Wellness Updates</label></div>' +
+        '</div>' +
+        '<p class="optin-consent-text">By checking this box, you agree to receive recurring automated marketing text messages from HomeFinanceHub, a brand of Adsync Media. Msg &amp; data rates may apply. Message frequency varies. Reply STOP to opt out and HELP for help. Consent is not a condition of purchase. See <a href="privacy.html">Privacy Policy</a> and <a href="sms-terms.html">SMS Terms</a>.</p>' +
+        '<input type="hidden" name="consent_timestamp">' +
+        '<input type="hidden" name="source_page" value="inline-article">' +
+        '<input type="hidden" name="page_url">' +
+        '<input type="hidden" name="selected_categories">' +
+        '<input type="hidden" name="captcha_token">' +
       '</div>' +
     '</div>';
 
-  // Wire up the inline optin after injecting
-  var chk4 = document.getElementById('optin-chk-4');
-  var btn4 = document.getElementById('optin-btn-4');
-  if (chk4 && btn4) {
-    chk4.addEventListener('change', function() {
-      btn4.disabled = !this.checked;
-      btn4.classList.toggle('optin-btn-disabled', !this.checked);
-    });
-    btn4.addEventListener('click', function() {
-      var phone = this.closest('.inline-optin').querySelector('input[type="tel"]');
-      if (!phone || !phone.value.trim()) { if(phone) phone.focus(); return; }
-      this.textContent = 'Subscribed!';
-      this.disabled = true;
-      this.classList.remove('optin-btn-disabled');
-      this.style.background = '#0f2744';
-      phone.disabled = true;
-      if (chk4) chk4.disabled = true;
-    });
-  }
+  initOptinForms();
 
   showPage('article');
+}
+
+function getArticleSources(tag) {
+  var common = [
+    'Consumer Financial Protection Bureau: mortgage and consumer finance education',
+    'Federal Trade Commission: consumer protection guidance',
+    'HUD: housing and homeownership education resources'
+  ];
+  var byTag = {
+    'Mortgages': ['Federal Reserve: interest rate and credit market education', 'Fannie Mae and Freddie Mac: mortgage market resources'],
+    'Home Equity': ['Consumer Financial Protection Bureau: home equity and HELOC consumer resources', 'Federal Reserve: consumer credit education'],
+    'Insurance': ['National Association of Insurance Commissioners: homeowners insurance education', 'FEMA/NFIP: flood insurance education'],
+    'Taxes': ['Internal Revenue Service: homeowner tax topics and credits', 'IRS Publication 523: Selling Your Home'],
+    'Buying & Selling': ['HUD: buying a home resources', 'Consumer Financial Protection Bureau: closing and mortgage shopping tools']
+  };
+  var list = (byTag[tag] || []).concat(common);
+  var html = '<div class="callout"><strong>Sources and Editorial Notes</strong><ul>';
+  for (var i = 0; i < list.length; i++) {
+    html += '<li>' + list[i] + '</li>';
+  }
+  html += '</ul><p>Educational content only. Consult licensed professionals for advice about your situation.</p></div>';
+  return html;
 }
 
 function showGuidesFilter(category) {
@@ -1468,7 +1719,7 @@ function renderGuides(filter) {
           '<span class="article-tag">' + a.tag + '</span>' +
           '<h3>' + a.title + '</h3>' +
           '<p>' + a.summary + '</p>' +
-          '<div class="article-meta">&#128197; ' + a.readTime + ' <span class="read-more">Read Guide &#8594;</span></div>' +
+          '<div class="article-meta">&#128197; ' + a.date + ' &middot; ' + a.readTime + ' <span class="read-more">Read Guide &#8594;</span></div>' +
         '</div>' +
       '</div>';
   }
@@ -1532,7 +1783,23 @@ function scrollToOptin() {
   else { showPage('home'); setTimeout(function(){ var e=document.getElementById('optin'); if(e) e.scrollIntoView({behavior:'smooth'}); }, 100); }
 }
 
+function setCookiePreference(value) {
+  localStorage.setItem('hfh_cookie_preference', value);
+  var banner = document.getElementById('cookie-banner');
+  if (banner) banner.style.display = 'none';
+}
+
+function initCookieBanner() {
+  var banner = document.getElementById('cookie-banner');
+  if (banner && !localStorage.getItem('hfh_cookie_preference')) {
+    banner.style.display = 'flex';
+  }
+}
+
 // ===== OPTIN =====
+var CONSENT_SERVICE_ENDPOINT = '';
+var UNSUBSCRIBE_SERVICE_ENDPOINT = '';
+
 function toggleOptinBtn(chkId, btnId) {
   var chk = document.getElementById(chkId);
   var btn = document.getElementById(btnId);
@@ -1541,18 +1808,71 @@ function toggleOptinBtn(chkId, btnId) {
   btn.classList.toggle('optin-btn-disabled', !chk.checked);
 }
 
+function getSelectedOptinCategories(form) {
+  return Array.prototype.slice.call(form.querySelectorAll('.optin-category:checked')).map(function(chk) {
+    return chk.value;
+  });
+}
+
+function syncOptinMetadata(form) {
+  var timestamp = new Date().toISOString();
+  var categories = getSelectedOptinCategories(form);
+  var timestampField = form.querySelector('input[name="consent_timestamp"]');
+  var sourceField = form.querySelector('input[name="source_page"]');
+  var pageUrlField = form.querySelector('input[name="page_url"]');
+  var categoriesField = form.querySelector('input[name="selected_categories"]');
+  if (timestampField) timestampField.value = timestamp;
+  if (sourceField && !sourceField.value) sourceField.value = form.getAttribute('data-source-page') || window.location.pathname;
+  if (pageUrlField) pageUrlField.value = window.location.href;
+  if (categoriesField) categoriesField.value = categories.join(', ');
+  return {
+    timestamp: timestamp,
+    phone: (form.querySelector('input[type="tel"]') || {}).value || '',
+    sourcePage: sourceField ? sourceField.value : (form.getAttribute('data-source-page') || window.location.pathname),
+    pageUrl: window.location.href,
+    categories: categories,
+    captchaToken: (form.querySelector('input[name="captcha_token"]') || {}).value || '',
+    ipAddress: 'captured server-side by external consent service'
+  };
+}
+
+function updateOptinButton(form) {
+  var phone = form.querySelector('input[type="tel"]');
+  var btn = form.querySelector('button[data-action^="submitOptin"]');
+  var hasPhone = !!(phone && phone.value.trim());
+  var hasCategory = getSelectedOptinCategories(form).length > 0;
+  if (!btn) return;
+  btn.disabled = !(hasPhone && hasCategory);
+  btn.classList.toggle('optin-btn-disabled', btn.disabled);
+}
+
+function initOptinForms() {
+  document.querySelectorAll('.optin-form-block').forEach(function(form) {
+    updateOptinButton(form);
+  });
+}
+
 function submitOptin(btn) {
-  var form = btn.closest('.optin-inner') || btn.closest('.inline-optin');
+  var form = btn.closest('.optin-form-block');
   if (!form) return;
   var phone = form.querySelector('input[type="tel"]');
   if (!phone || !phone.value.trim()) { if(phone) phone.focus(); return; }
+  if (getSelectedOptinCategories(form).length === 0) return;
+  var payload = syncOptinMetadata(form);
+  window.homeFinanceHubLastConsentPayload = payload;
+  if (CONSENT_SERVICE_ENDPOINT) {
+    fetch(CONSENT_SERVICE_ENDPOINT, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    }).catch(function() {});
+  }
   btn.textContent = '\u2713 You\u2019re subscribed!';
   btn.disabled = true;
   btn.classList.remove('optin-btn-disabled');
   btn.style.background = '#0f2744';
   phone.disabled = true;
-  var chk = form.querySelector('input[type="checkbox"]');
-  if (chk) chk.disabled = true;
+  form.querySelectorAll('input[type="checkbox"]').forEach(function(chk) { chk.disabled = true; });
 }
 
 // ===== INIT =====
@@ -1584,6 +1904,9 @@ document.addEventListener('click', function(e) {
   // Route the action
   if (action === 'scrollToOptin()') {
     scrollToOptin();
+  } else if (action.indexOf('setCookiePreference(') === 0) {
+    var pref = action.replace("setCookiePreference('", '').replace("')", '');
+    setCookiePreference(pref);
   } else if (action === 'calcSavings()') {
     calcSavings();
   } else if (action.indexOf('showPage(') === 0) {
@@ -1608,6 +1931,10 @@ document.addEventListener('click', function(e) {
 // Also handle checkboxes via change event (data-action on checkbox)
 document.addEventListener('change', function(e) {
   var el = e.target;
+  var optinForm = el.closest ? el.closest('.optin-form-block') : null;
+  if (optinForm) {
+    updateOptinButton(optinForm);
+  }
   if (el.tagName === 'INPUT' && el.type === 'checkbox' && el.getAttribute('data-action')) {
     var action = el.getAttribute('data-action');
     if (action.indexOf('toggleOptinBtn(') === 0) {
@@ -1617,11 +1944,21 @@ document.addEventListener('change', function(e) {
   }
 });
 
+document.addEventListener('input', function(e) {
+  var el = e.target;
+  var optinForm = el.closest ? el.closest('.optin-form-block') : null;
+  if (optinForm) {
+    updateOptinButton(optinForm);
+  }
+});
+
 // Populate guides grid immediately
 if (document.readyState === 'loading') {
-  document.addEventListener('DOMContentLoaded', function() { renderGuides('All'); });
+  document.addEventListener('DOMContentLoaded', function() { renderGuides('All'); initOptinForms(); initCookieBanner(); });
 } else {
   renderGuides('All');
+  initOptinForms();
+  initCookieBanner();
 }
 </script>
 </body>

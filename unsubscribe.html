@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Unsubscribe | HomeFinanceHub</title>
+<meta name="description" content="Unsubscribe from HomeFinanceHub SMS messages or get SMS help.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root { --navy:#0f2744; --teal:#1a8a7a; --teal-light:#7dd3c8; --bg:#f7f8fa; --white:#ffffff; --text:#1a2332; --muted:#6b7280; --border:#e5e7eb; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:"DM Sans",sans-serif; color:var(--text); background:var(--bg); }
+  h1,h2,h3 { font-family:"Playfair Display",serif; color:var(--navy); }
+  a { color:var(--teal); text-decoration:none; font-weight:600; }
+  .top-bar { background:var(--navy); color:rgba(255,255,255,0.72); text-align:center; padding:8px 20px; font-size:0.78rem; }
+  nav { background:white; border-bottom:1px solid var(--border); padding:0 40px; height:64px; display:flex; align-items:center; justify-content:space-between; }
+  .logo { font-family:"Playfair Display",serif; font-size:1.4rem; color:var(--navy); }
+  .logo span { color:var(--teal); }
+  .nav-links { display:flex; gap:22px; list-style:none; }
+  .nav-links a { color:var(--muted); font-size:0.9rem; }
+  .page { max-width:760px; margin:0 auto; padding:60px 40px; }
+  .card { background:white; border:1px solid var(--border); border-radius:14px; padding:28px; margin:22px 0; box-shadow:0 2px 12px rgba(0,0,0,0.04); }
+  p, li { color:#374151; line-height:1.75; margin-bottom:14px; }
+  label { display:block; font-weight:600; margin:16px 0 8px; color:var(--navy); }
+  input { width:100%; padding:12px 14px; border:1px solid var(--border); border-radius:8px; font-family:"DM Sans",sans-serif; font-size:0.95rem; }
+  button { width:100%; margin-top:18px; background:var(--teal); color:white; border:0; border-radius:8px; padding:13px 18px; font-weight:700; cursor:pointer; }
+  .notice { border:1px dashed var(--border); border-radius:10px; padding:14px; color:var(--muted); font-size:0.88rem; margin-top:16px; }
+  .updated { color:var(--muted); font-size:0.86rem; margin:8px 0 28px; }
+  footer { background:var(--navy); color:rgba(255,255,255,0.58); padding:36px 40px; text-align:center; font-size:0.85rem; }
+  footer a { color:var(--teal-light); }
+  @media(max-width:768px){ nav{padding:0 20px}.nav-links{display:none}.page{padding:40px 20px} }
+</style>
+</head>
+<body>
+<div class="top-bar">A brand by <a href="https://adsyncmedia.com" target="_blank">Adsync Media</a> - educational homeowner finance content</div>
+<nav>
+  <a href="index.html" class="logo">Home<span>Finance</span>Hub</a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="sms-terms.html">SMS Terms</a></li>
+    <li><a href="privacy.html">Privacy</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+</nav>
+<main class="page">
+  <h1>Unsubscribe From SMS</h1>
+  <p class="updated">Last updated: May 19, 2026</p>
+  <div class="card">
+    <h2>Fastest Opt-Out</h2>
+    <p>Reply STOP to any HomeFinanceHub text message to opt out. Reply HELP for help.</p>
+  </div>
+  <div class="card">
+    <h2>Unsubscribe Form</h2>
+    <form data-external-endpoint="UNSUBSCRIBE_SERVICE_ENDPOINT">
+      <label for="phone">Mobile Number</label>
+      <input id="phone" name="phone" type="tel" autocomplete="tel" placeholder="Enter your mobile number">
+      <input type="hidden" name="request_timestamp">
+      <input type="hidden" name="source_page" value="unsubscribe">
+      <input type="hidden" name="page_url">
+      <div class="notice">This static page is prepared for an external unsubscribe service. That service should store the request timestamp, IP address, source page, and phone number.</div>
+      <button type="button">Submit Unsubscribe Request</button>
+    </form>
+  </div>
+  <p>If you continue receiving texts after opting out, contact support@homefinancehub.com with your mobile number and the date of your opt-out request.</p>
+</main>
+<footer>
+  <p>&copy; 2026 HomeFinanceHub, a brand of Adsync Media. <a href="privacy.html">Privacy</a> | <a href="terms.html">Terms</a> | <a href="sms-terms.html">SMS Terms</a></p>
+</footer>
+</body>
+</html>

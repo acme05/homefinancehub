@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact | HomeFinanceHub</title>
+<meta name="description" content="Contact HomeFinanceHub for support, editorial corrections, privacy questions, and SMS help.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root { --navy:#0f2744; --teal:#1a8a7a; --teal-light:#7dd3c8; --bg:#f7f8fa; --white:#ffffff; --text:#1a2332; --muted:#6b7280; --border:#e5e7eb; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:"DM Sans",sans-serif; color:var(--text); background:var(--bg); }
+  h1,h2,h3 { font-family:"Playfair Display",serif; color:var(--navy); }
+  a { color:var(--teal); text-decoration:none; font-weight:600; }
+  .top-bar { background:var(--navy); color:rgba(255,255,255,0.72); text-align:center; padding:8px 20px; font-size:0.78rem; }
+  nav { background:white; border-bottom:1px solid var(--border); padding:0 40px; height:64px; display:flex; align-items:center; justify-content:space-between; }
+  .logo { font-family:"Playfair Display",serif; font-size:1.4rem; color:var(--navy); }
+  .logo span { color:var(--teal); }
+  .nav-links { display:flex; gap:22px; list-style:none; }
+  .nav-links a { color:var(--muted); font-size:0.9rem; }
+  .page { max-width:920px; margin:0 auto; padding:60px 40px; }
+  .grid { display:grid; grid-template-columns:1.3fr .7fr; gap:28px; margin-top:28px; }
+  .card { background:white; border:1px solid var(--border); border-radius:14px; padding:28px; box-shadow:0 2px 12px rgba(0,0,0,0.04); }
+  label { display:block; font-weight:600; margin:16px 0 8px; color:var(--navy); }
+  input, select, textarea { width:100%; padding:12px 14px; border:1px solid var(--border); border-radius:8px; font-family:"DM Sans",sans-serif; font-size:0.95rem; }
+  textarea { min-height:130px; }
+  button { width:100%; margin-top:18px; background:var(--teal); color:white; border:0; border-radius:8px; padding:13px 18px; font-weight:700; cursor:pointer; }
+  p, li { color:#374151; line-height:1.75; margin-bottom:14px; }
+  .notice { border:1px dashed var(--border); border-radius:10px; padding:14px; color:var(--muted); font-size:0.88rem; margin-top:16px; }
+  footer { background:var(--navy); color:rgba(255,255,255,0.58); padding:36px 40px; text-align:center; font-size:0.85rem; }
+  footer a { color:var(--teal-light); }
+  @media(max-width:768px){ nav{padding:0 20px}.nav-links{display:none}.page{padding:40px 20px}.grid{grid-template-columns:1fr} }
+</style>
+</head>
+<body>
+<div class="top-bar">A brand by <a href="https://adsyncmedia.com" target="_blank">Adsync Media</a> - educational homeowner finance content</div>
+<nav>
+  <a href="index.html" class="logo">Home<span>Finance</span>Hub</a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="contact.html">Contact</a></li>
+    <li><a href="faq.html">FAQ</a></li>
+    <li><a href="unsubscribe.html">Unsubscribe</a></li>
+  </ul>
+</nav>
+<main class="page">
+  <h1>Contact HomeFinanceHub</h1>
+  <p>Use this page for support, editorial corrections, SMS help, privacy questions, or general feedback.</p>
+  <div class="grid">
+    <section class="card">
+      <h2>Send a Message</h2>
+      <form data-external-endpoint="CONTACT_SERVICE_ENDPOINT">
+        <label for="name">Full Name</label>
+        <input id="name" name="name" type="text" autocomplete="name">
+        <label for="email">Email Address</label>
+        <input id="email" name="email" type="email" autocomplete="email">
+        <label for="subject">Subject</label>
+        <select id="subject" name="subject">
+          <option>General Question</option>
+          <option>Content Correction</option>
+          <option>SMS Support</option>
+          <option>Privacy Request</option>
+        </select>
+        <label for="message">Message</label>
+        <textarea id="message" name="message"></textarea>
+        <div class="notice">CAPTCHA and form delivery should be verified by the external form service before submission is accepted.</div>
+        <button type="button">Send Message</button>
+      </form>
+    </section>
+    <aside class="card">
+      <h2>Support</h2>
+      <p><strong>Email:</strong><br>support@homefinancehub.com</p>
+      <p><strong>Privacy:</strong><br>privacy@homefinancehub.com</p>
+      <p><strong>Legal:</strong><br>legal@homefinancehub.com</p>
+      <p><strong>SMS Help:</strong><br>Reply HELP to any HomeFinanceHub text message.</p>
+      <p><strong>Opt Out:</strong><br>Reply STOP to opt out, or visit <a href="unsubscribe.html">Unsubscribe</a>.</p>
+    </aside>
+  </div>
+</main>
+<footer>
+  <p>&copy; 2026 HomeFinanceHub, a brand of Adsync Media. <a href="privacy.html">Privacy</a> | <a href="terms.html">Terms</a> | <a href="sms-terms.html">SMS Terms</a> | <a href="disclaimer.html">Disclaimer</a></p>
+</footer>
+</body>
+</html>
