@@ -1,0 +1,13 @@
+{
+  // Must match the existing Worker name in Cloudflare so this deploys as an
+  // update to the same Worker (keeping the home-finance.info custom domain),
+  // not as a brand-new one.
+  "name": "homefinancehub",
+  "main": "worker.js",
+  "compatibility_date": "2026-07-01",
+  "assets": {
+    // The static pages live at the repo root.
+    "directory": ".",
+    "binding": "ASSETS"
+  }
+}
